@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | v15.5.1 Debt Guard & Fullscreen</title>
+  <title>Order Paket Premium - Agen Suatu | Offline Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -1592,74 +1592,7 @@ body.history-detail-open{overflow:hidden}
 </style>
 
 
-<style id="v15-5-1-fullscreen-debt-gate">
-  /* v15.5.1: Desktop preference tidak boleh menyisihkan lebar konten pada layar ponsel. */
-  @media (max-width: 767px) {
-    body > .container,
-    body[data-layout-mode="desktop"] > .container,
-    body[data-layout-mode="biasa"] > .container {
-      width: 100vw !important;
-      max-width: none !important;
-      margin: 0 !important;
-      padding-left: max(10px, env(safe-area-inset-left)) !important;
-      padding-right: max(10px, env(safe-area-inset-right)) !important;
-      padding-top: 10px !important;
-      padding-bottom: calc(112px + env(safe-area-inset-bottom)) !important;
-      box-sizing: border-box !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-bottom-nav {
-      position: fixed !important;
-      z-index: 9990 !important;
-      left: 50% !important;
-      right: auto !important;
-      top: auto !important;
-      bottom: calc(9px + env(safe-area-inset-bottom)) !important;
-      transform: translateX(-50%) !important;
-      width: min(94vw, 650px) !important;
-      max-width: calc(100vw - 16px) !important;
-      display: grid !important;
-      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      flex-direction: initial !important;
-      gap: 3px !important;
-      padding: 7px 6px !important;
-      border-radius: 18px !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-nav-item {
-      width: auto !important;
-      min-width: 0 !important;
-      min-height: 54px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 3px !important;
-      padding: 5px 2px !important;
-      font-size: 9px !important;
-      line-height: 1.15 !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-nav-item > span:not(.cyber-nav-icon) {
-      display: inline !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-nav-icon { font-size: 20px !important; }
-    body[data-layout-mode="desktop"] #mainContainer { width: 100% !important; max-width: none !important; padding: 12px !important; }
-    body[data-layout-mode="desktop"] .container > header,
-    body[data-layout-mode="desktop"] #page-menu,
-    body[data-layout-mode="desktop"] #page-riwayat,
-    body[data-layout-mode="desktop"] #page-notifikasi,
-    body[data-layout-mode="desktop"] #page-profil,
-    body[data-layout-mode="desktop"] #page-pengaturan {
-      width: 100% !important;
-      max-width: none !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-    }
-    body[data-layout-mode="desktop"] #providerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  }
-  @media (max-width: 560px) {
-    body[data-layout-mode="desktop"] #providerGrid { grid-template-columns: minmax(0, 1fr) !important; }
-    body[data-layout-mode="desktop"] .cyber-page-head h1 { font-size: 22px !important; }
-  }
-
+<style id="offline-debt-gate-style">
   /* Gerbang penangguhan hutang: status tegas, tetapi tidak menampilkan data finansial rinci. */
   .debt-access-gate {
     position: fixed; inset: 0; z-index: 100500; display: flex; align-items: center; justify-content: center;
@@ -2117,7 +2050,7 @@ body.history-detail-open{overflow:hidden}
         <div class="sum" id="doneSum"></div>
         
         <p class="text-[11.5px] text-slate-600 dark:text-slate-400 mb-4">
-          Pesanan akan segera diproses. Hubungi <a href="https://wa.me/62817320851" target="_blank" class="text-green-600 dark:text-green-400 font-extrabold underline">0817320851</a> jika ada kendala.
+          Pesanan akan segera diproses. Hubungi <a href="https://wa.me/6285182819967" target="_blank" class="text-green-600 dark:text-green-400 font-extrabold underline">0851-8281-9967</a> jika ada kendala.
         </p>
 
         <!-- Tombol Aksi di Step 6 -->
@@ -2270,7 +2203,7 @@ body.history-detail-open{overflow:hidden}
       <span class="cyber-setting-icon">◇</span>
       <div class="flex-1 min-w-0">
         <h2>Versi aplikasi</h2>
-        <p>Antarmuka Cyberpunk • V15.5.1 Debt Guard & Fullscreen</p>
+        <p>Antarmuka Cyberpunk • Offline Archive</p>
       </div>
       <span class="cyber-pill">V7 UI</span>
     </div>
@@ -2557,7 +2490,7 @@ body.history-detail-open{overflow:hidden}
   }
 
   // WEB PUSH: konfigurasi publik dan Service Worker dipanaskan di awal halaman.
-  // Izin Chrome diminta pada interaksi pertama pengguna; tidak ada tombol HTML khusus.
+  // Arsip offline: izin browser tidak diminta otomatis dari klik acak.
   let agenPushPreparedPromise = null;
   function agenPushDecodePublicKey(base64Url) {
     const normalized = String(base64Url || '').replace(/-/g, '+').replace(/_/g, '/');
@@ -2593,7 +2526,6 @@ body.history-detail-open{overflow:hidden}
   // Izin notifikasi diminta oleh Chrome pada interaksi pertama pengguna,
   // tanpa tombol aktivasi khusus di HTML. Chrome mensyaratkan user gesture.
   let agenNotificationPromptStarted = false;
-  let agenNotificationAutoAttempted = false;
   async function agenPushGetSubscription() {
     if (!window.isSecureContext || !('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
       throw new Error('Notifikasi membutuhkan browser terbaru melalui HTTPS.');
@@ -2713,12 +2645,6 @@ body.history-detail-open{overflow:hidden}
     }
   }
 
-  function agenStartChromeNotificationPermission() {
-    if (('Notification' in window) && Notification.permission === 'default' && !agenNotificationAutoAttempted) {
-      agenNotificationAutoAttempted = true;
-      agenActivatePushNotifications().catch(error => console.info('Aktivasi notifikasi:', error?.message || error));
-    }
-  }
 
   // Sinkronisasi webhook berjalan otomatis saat aplikasi dibuka. Server membaca
   // URL dan secret dari Environment Variables, lalu menerapkannya ke server.
@@ -2775,7 +2701,7 @@ body.history-detail-open{overflow:hidden}
     return agenWebhookSetupPromise;
   }
 
-  const WA_ADMIN = "62817320851";
+  const WA_ADMIN = "6285182819967";
   const DEBT_PHONE_PROVIDERS = ['telkomsel', 'indosat', 'xl', 'axis', 'three', 'byu', 'ewallet', 'sfren'];
   let debtGateCheckInFlight = false;
   const QRIS_BASE_VALID = "00020101021126570011ID.DANA.WWW011893600915300020774002090002077400303UMI51440014ID.CO.QRIS.WWW0215ID10254655255390303UMI5204549953033605802ID5910Agen_Suatu600451036105711856304D3D9";
@@ -8501,9 +8427,7 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
   // ===== END CYBERPUNK APP NAVIGATION =====
 
   document.addEventListener('DOMContentLoaded', async () => {
-    // Izin diminta melalui dialog native pada interaksi pertama; halaman Notifikasi
-    // juga menyediakan tombol aktivasi yang dapat dipakai kapan saja.
-    document.addEventListener('click', agenStartChromeNotificationPermission, {capture:true});
+    // Arsip offline tidak meminta izin notifikasi secara otomatis.
     try {
       await topupHydrateFromIDB();
       // Mode pelanggan: antrean pengiriman berjalan otomatis tanpa tombol ON/OFF.
@@ -8585,7 +8509,7 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
     <h2 class="debt-gate-title" id="debtGateTitle">AKSES DITANGGUHKAN</h2>
     <p class="debt-gate-message" id="debtGateMessage">Nomor ini memiliki sisa hutang yang telah mencapai batas pembelian.</p>
     <div class="debt-gate-threshold">BATAS TUNGGAKAN PEMESANAN: RP100.000</div>
-    <a id="debtGateContact" class="debt-gate-contact" href="https://wa.me/62817320851" target="_blank" rel="noopener noreferrer">HUBUNGI ADMIN UNTUK MELUNASI <span aria-hidden="true">›</span></a>
+    <a id="debtGateContact" class="debt-gate-contact" href="https://wa.me/6285182819967" target="_blank" rel="noopener noreferrer">HUBUNGI ADMIN UNTUK MELUNASI <span aria-hidden="true">›</span></a>
     <p class="debt-gate-foot">Akses order akan tetap ditangguhkan sampai pelunasan diverifikasi oleh admin. Pemeriksaan ini tidak dapat dilewati dari halaman ini.</p>
   </section>
 </div>
