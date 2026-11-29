@@ -4211,13 +4211,13 @@ body.history-detail-open{overflow:hidden}
         div.className = 'opt pk prod-card' + (alreadySelected ? ' sel aktif-dipilih' : '');
         div.dataset.i = String(i);
         div.setAttribute('aria-pressed', String(alreadySelected));
-        div.setAttribute('aria-label', `${prod.name || 'Produk'} — ${prod.gb || ''} ${prod.hari || ''}; harga normal ${hit.labelAsli}; diskon QRIS ${hit.labelDiskon || hit.labelAsli}`);
+        // Nama produk tetap disimpan pada data untuk Telegram, tetapi tidak ditampilkan pada kartu web.
+        div.setAttribute('aria-label', `${prod.gb || ''} ${prod.hari || ''}; ${prod.tag ? `label ${prod.tag}; ` : ''}harga ${hit.labelAsli}; diskon QRIS ${hit.labelDiskon || hit.labelAsli}`);
         const tagHTML = prod.tag ? `<span class="tag">${prod.tag}</span>` : '';
-        const safeProductName = String(prod.name || 'Produk').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         const safeGb = String(prod.gb || '1GB').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         const safeDays = String(prod.hari || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         const priceDisplayHTML = `<div class="pr-box"><span class="pr">${hit.labelAsli}</span>${hit.diskon > 0 ? `<span class="pr-method-qris">Diskon QRIS <s>${hit.labelDiskon}</s></span>` : ''}</div>`;
-        div.innerHTML = `${tagHTML}<div class="gb">${safeGb}</div><div class="inf"><b class="pr-product-name">${safeProductName}</b><small class="pr-product-days">${safeDays}</small></div>${priceDisplayHTML}`;
+        div.innerHTML = `${tagHTML}<div class="gb">${safeGb}</div><div class="inf"><small class="pr-product-days">${safeDays}</small></div>${priceDisplayHTML}`;
         div.addEventListener('click', () => {
           playSynthSound('select_produk');
           list.querySelectorAll('.prod-card').forEach(card => {
