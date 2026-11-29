@@ -9,7 +9,7 @@ const DB_NAME = 'AgenSuatuOrderQueueDB';
 const STORE_NAME = 'orders';
 const SETTINGS_STORE = 'settings';
 const SYNC_TAG = 'agen-suatu-order-sync';
-const AGEN_SW_BUILD = '2026-11-29-v15.5.2-debt-check-push-device-link-layout-restore';
+const AGEN_SW_BUILD = '2026-11-29-v15.5.4-debt-gate-normal-full-viewport';
 
 function openQueueDB() {
   return new Promise((resolve, reject) => {

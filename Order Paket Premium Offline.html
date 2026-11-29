@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | Offline Archive</title>
+  <title>Order Paket Premium - Agen Suatu | v15.5.4 Offline Archive</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -1627,6 +1627,65 @@ body.history-detail-open{overflow:hidden}
   @media (prefers-reduced-motion: reduce) { .debt-gate-emblem { animation: none; } }
 </style>
 
+<style id="v15-5-4-full-viewport-layout">
+  /* Mode Normal/Otomatis: aplikasi mengisi lebar viewport sebenarnya, tanpa max-width HP. */
+  html, body { width:100% !important; min-width:0 !important; margin:0 !important; }
+  body[data-layout-mode="biasa"] { min-height:100vh !important; min-height:100dvh !important; overflow-x:hidden !important; }
+  body[data-layout-mode="biasa"] > .container {
+    display:block !important; width:100% !important; max-width:none !important; min-width:0 !important;
+    margin:0 !important; padding:10px max(10px, env(safe-area-inset-left)) calc(116px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-right)) !important;
+  }
+  body[data-layout-mode="biasa"] > .container > header,
+  body[data-layout-mode="biasa"] #appLayoutModeControl,
+  body[data-layout-mode="biasa"] .app-page,
+  body[data-layout-mode="biasa"] #mainContainer,
+  body[data-layout-mode="biasa"] main.glass {
+    width:100% !important; max-width:none !important; min-width:0 !important; box-sizing:border-box !important;
+  }
+  body[data-layout-mode="biasa"] #mainContainer { margin-left:0 !important; margin-right:0 !important; }
+  body[data-layout-mode="biasa"] .cyber-bottom-nav {
+    left:12px !important; right:12px !important; transform:none !important;
+    width:auto !important; max-width:none !important;
+    bottom:calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+  body[data-layout-mode="biasa"] #providerGrid,
+  body[data-layout-mode="biasa"] #produkList,
+  body[data-layout-mode="biasa"] #notificationActivityList { min-width:0 !important; }
+
+  /* Desktop hanya aktif jika dipilih secara manual; konten melebar dengan sidebar. */
+  body[data-layout-mode="desktop"] { min-height:100vh !important; min-height:100dvh !important; overflow-x:hidden !important; }
+  body[data-layout-mode="desktop"] > .container {
+    width:calc(100% - 132px) !important; max-width:1800px !important; min-width:0 !important;
+    margin:0 18px 0 114px !important; padding:22px 24px 42px !important;
+  }
+  body[data-layout-mode="desktop"] .cyber-bottom-nav {
+    left:12px !important; width:86px !important; max-width:86px !important;
+  }
+  body[data-layout-mode="desktop"] #mainContainer,
+  body[data-layout-mode="desktop"] .app-page { width:100% !important; max-width:none !important; }
+  @media (max-width:900px) {
+    body[data-layout-mode="desktop"] > .container {
+      width:calc(100% - 100px) !important; margin:0 8px 0 92px !important;
+      padding:14px 12px 30px !important;
+    }
+    body[data-layout-mode="desktop"] .cyber-bottom-nav { left:8px !important; width:76px !important; max-width:76px !important; }
+    body[data-layout-mode="desktop"] #providerGrid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+    body[data-layout-mode="desktop"] #mainContainer { padding:18px !important; }
+  }
+  @media (max-width:560px) {
+    body[data-layout-mode="desktop"] > .container {
+      width:calc(100% - 92px) !important; margin:0 6px 0 86px !important;
+      padding:10px 7px 24px !important;
+    }
+    body[data-layout-mode="desktop"] .cyber-bottom-nav { left:5px !important; width:74px !important; max-width:74px !important; padding:6px 4px !important; gap:5px !important; }
+    body[data-layout-mode="desktop"] .cyber-nav-item { min-height:55px !important; padding:4px 2px !important; }
+    body[data-layout-mode="desktop"] .cyber-nav-item>span:not(.cyber-nav-icon) { display:block !important; font-size:8px !important; }
+    body[data-layout-mode="desktop"] #providerGrid,
+    body[data-layout-mode="desktop"] #produkList,
+    body[data-layout-mode="desktop"] #riwayatListContainer { grid-template-columns:minmax(0,1fr) !important; }
+    body[data-layout-mode="desktop"] #mainContainer { padding:12px !important; }
+  }
+</style>
 </head>
 <body class="min-h-screen pb-12 antialiased transition-colors duration-300">
 <div class="container mx-auto">
@@ -2512,7 +2571,7 @@ body.history-detail-open{overflow:hidden}
         if (!config?.ok || !config?.publicKey) {
           throw new Error(config?.error || 'Layanan notifikasi belum siap. Silakan coba lagi.');
         }
-        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
+        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.4-debt-layout', { updateViaCache: 'none' });
         await navigator.serviceWorker.ready;
         return { config, registration };
       })().catch(error => {
@@ -3445,15 +3504,17 @@ body.history-detail-open{overflow:hidden}
     if (!DEBT_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) return true;
     if (debtGateCheckInFlight) return false;
     const normalizedPhone = debtGateNormalizePhone(phone);
+    // Nomor kosong bukan kecocokan hutang. PIN boleh dibuka; nomor tetap wajib saat kirim order.
+    if (!normalizedPhone) return true;
     if (!/^62\d{8,13}$/.test(normalizedPhone)) {
-      showDebtAccessGate('unavailable', phone);
+      showInlineError(getNomorInput(), 'Format nomor HP tidak valid. Gunakan nomor aktif dengan awalan 08.');
       return false;
     }
 
     debtGateCheckInFlight = true;
-    if (button) setStep2ButtonState(button, true, 'MEMERIKSA TUNGGAKAN…');
+    if (button) setStep2ButtonState(button, true, 'MEMERIKSA CATATAN…');
     const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timeout = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
+    const timeout = controller ? window.setTimeout(() => controller.abort(), 11000) : null;
     try {
       const response = await fetch('/api/debt-check', {
         method: 'POST',
@@ -3464,24 +3525,31 @@ body.history-detail-open{overflow:hidden}
         ...(controller ? { signal: controller.signal } : {})
       });
       const result = await response.json().catch(() => null);
-      if (!response.ok || !result || result.ok !== true) {
-        showDebtAccessGate('unavailable', phone);
-        return false;
+
+      if (response.ok && result?.ok === true && result.checked === true) {
+        const verifiedThreshold = Number(result.threshold);
+        if (Number.isSafeInteger(verifiedThreshold) && verifiedThreshold > 0) {
+          debtGateThresholdValue = verifiedThreshold;
+          const thresholdLabel = document.querySelector('.debt-gate-threshold');
+          if (thresholdLabel) thresholdLabel.textContent = `BATAS TUNGGAKAN PEMESANAN: RP${verifiedThreshold.toLocaleString('id-ID')}`;
+        }
+        // Pemblokiran hanya boleh terjadi jika nomor cocok dan server menghitung sisa >= batas.
+        if (result.matched === true && result.blocked === true) {
+          showDebtAccessGate('blocked', phone);
+          return false;
+        }
+        return true;
       }
-      const thresholdLabel = document.querySelector('.debt-gate-threshold');
-      const verifiedThreshold = Number(result.threshold);
-      if (thresholdLabel && Number.isSafeInteger(verifiedThreshold) && verifiedThreshold > 0) {
-        thresholdLabel.textContent = `BATAS TUNGGAKAN PEMESANAN: RP${verifiedThreshold.toLocaleString('id-ID')}`;
-      }
-      if (result.blocked === true) {
-        showDebtAccessGate('blocked', phone);
-        return false;
-      }
+
+      // Kesalahan infrastruktur/config tidak boleh mengunci seluruh pelanggan.
+      // Status gagal dicatat pada console dan order tetap bisa berlanjut dengan pemberitahuan.
+      console.warn('Catat Hutang belum dapat diverifikasi:', result?.code || response.status, result?.error || 'Tidak ada detail.');
+      topupShowToast('Pemeriksaan Catat Hutang sedang tidak tersedia. Order dapat dilanjutkan, tetapi pengecekan tunggakan belum aktif.', 'info');
       return true;
     } catch (error) {
-      console.warn('Pemeriksaan hutang gagal:', error?.message || error);
-      showDebtAccessGate('unavailable', phone);
-      return false;
+      console.warn('Pemeriksaan Catat Hutang gagal:', error?.message || error);
+      topupShowToast('Server Catat Hutang tidak merespons. Order dapat dilanjutkan; pemeriksaan tunggakan belum aktif.', 'info');
+      return true;
     } finally {
       if (timeout) window.clearTimeout(timeout);
       debtGateCheckInFlight = false;
@@ -4787,7 +4855,7 @@ body.history-detail-open{overflow:hidden}
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return null;
     if (!orderQueueWorkerPromise) {
       orderQueueWorkerPromise = (async () => {
-        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
+        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.4-debt-layout', { updateViaCache: 'none' });
         orderQueueWorkerRegistration = registration;
         if (!agenSwControllerChangeHandlerInstalled && navigator.serviceWorker) {
           agenSwControllerChangeHandlerInstalled = true;
@@ -8215,8 +8283,8 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
     const allowedModes = ['auto', 'desktop', 'biasa'];
     if (!allowedModes.includes(mode)) mode = 'auto';
     appLayoutModePreference = mode;
-    const isWide = window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : window.innerWidth >= 900;
-    const resolvedMode = mode === 'auto' ? (isWide ? 'desktop' : 'biasa') : mode;
+    // Otomatis selalu memakai Mode Normal penuh. Desktop hanya ketika dipilih manual.
+    const resolvedMode = mode === 'desktop' ? 'desktop' : 'biasa';
     document.body.dataset.layoutMode = resolvedMode;
     document.documentElement.dataset.layoutMode = resolvedMode;
     document.body.dataset.layoutPreference = mode;
@@ -8241,14 +8309,6 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
       if (['auto', 'desktop', 'biasa'].includes(saved)) savedMode = saved;
     } catch (_) {}
     applyAppLayoutMode(savedMode, false);
-    if (window.matchMedia) {
-      const media = window.matchMedia('(min-width: 900px)');
-      const updateAutoMode = () => {
-        if (appLayoutModePreference === 'auto') applyAppLayoutMode('auto', false);
-      };
-      if (media.addEventListener) media.addEventListener('change', updateAutoMode);
-      else if (media.addListener) media.addListener(updateAutoMode);
-    }
   }
 
   function switchAppTab(tab, scrollToTop = true) {
