@@ -9,7 +9,7 @@ const DB_NAME = 'AgenSuatuOrderQueueDB';
 const STORE_NAME = 'orders';
 const SETTINGS_STORE = 'settings';
 const SYNC_TAG = 'agen-suatu-order-sync';
-const AGEN_SW_BUILD = '2026-11-29-v15.5.4-debt-gate-normal-full-viewport';
+const AGEN_SW_BUILD = '2026-11-29-v15.5.2-fullscreen-original-scale-device-push';
 
 function openQueueDB() {
   return new Promise((resolve, reject) => {
@@ -320,14 +320,18 @@ self.addEventListener('push', event => {
     const validOrder = kind === 'order' && Boolean(orderId) && ['diproses', 'sukses', 'gagal'].includes(status);
     const validPayment = kind === 'payment' && Boolean(orderId) && status === 'lunas';
     const validTopup = kind === 'topup' && Boolean(requestId) && ['sukses', 'ditolak'].includes(status);
-    if (!(validOrder || validPayment || validTopup) || !title || !body || !Number.isFinite(updatedAt)) return;
+    const testId = String(payload.testId || '').trim();
+    const validTest = kind === 'test' && status === 'test' && Boolean(testId);
+    if (!(validOrder || validPayment || validTopup || validTest) || !title || !body || !Number.isFinite(updatedAt)) return;
 
     const vibrationPattern = agenPushVibration(status, kind);
     const stableTag = kind === 'topup'
       ? `agen-topup-${requestId}-${status}`
       : kind === 'payment'
         ? `agen-payment-${orderId}-lunas`
-        : `agen-order-${orderId}-${status}`;
+        : kind === 'test'
+          ? `agen-push-test-${testId}`
+          : `agen-order-${orderId}-${status}`;
     const options = {
       body,
       icon: new URL('./notification-icon.png', self.location.href).toString(),
@@ -337,7 +341,7 @@ self.addEventListener('push', event => {
       dir: 'auto',
       tag: String(payload.tag || stableTag),
       timestamp: updatedAt,
-      data: { url: String(payload.url || '/'), kind, status, orderId, requestId },
+      data: { url: String(payload.url || '/'), kind, status, orderId, requestId, testId },
       // Status baru mempunyai tag baru; pengiriman ulang status sama tidak boleh membunyikan ulang.
       renotify: false,
       silent: false,
