@@ -13,6 +13,28 @@ function normalizePhone(input) {
   else if (digits.startsWith("8")) digits = "62" + digits;
   return digits;
 }
+
+// Nilai pada JSON biasanya angka. Parser ini juga menerima format Rupiah seperti
+// "Rp100.000" dan "100.000,00" tanpa salah membaca titik ribuan sebagai desimal.
+function parseRupiahAmount(input) {
+  if (typeof input === "number") return Number.isFinite(input) ? input : NaN;
+  const raw = String(input ?? "").trim().replace(/^rp\s*/i, "").replace(/\s+/g, "");
+  if (!raw) return NaN;
+  if (/^-?\d+$/.test(raw)) return Number(raw);
+
+  let normalized = raw;
+  if (/^-?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(normalized)) {
+    normalized = normalized.replace(/\./g, "").replace(",", ".");
+  } else if (/^-?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(normalized)) {
+    normalized = normalized.replace(/,/g, "");
+  } else if (/^-?\d+[,.]\d+$/.test(normalized)) {
+    normalized = normalized.replace(",", ".");
+  } else {
+    return NaN;
+  }
+  const amount = Number(normalized);
+  return Number.isFinite(amount) ? amount : NaN;
+}
 function configuration(env) {
   const supabaseUrl = value(env, "CATAT_HUTANG_SUPABASE_URL").replace(/\/+$/, "");
   const secretKey = value(env, "CATAT_HUTANG_SUPABASE_SECRET_KEY") || value(env, "CATAT_HUTANG_SUPABASE_SERVICE_ROLE_KEY");
@@ -85,7 +107,13 @@ export async function onRequest({ request, env }) {
   let body;
   try { body = await request.json(); }
   catch { return reply(request, json({ ok: false, error: "Permintaan tidak valid." }, 400), env); }
-  const phoneKey = normalizePhone(body?.phone);
+  const rawPhone = String(body?.phone ?? "").trim();
+  const phoneKey = normalizePhone(rawPhone);
+  // Nomor tujuan yang belum diisi tidak punya pasangan untuk dicari di Catat Hutang.
+  // Izin melanjutkan ke tahap PIN; pengiriman order tetap mewajibkan nomor/ID tujuan.
+  if (!phoneKey) {
+    return reply(request, json({ ok: true, blocked: false, matched: false, skipped: "no-phone", threshold: cfg.threshold }), env);
+  }
   if (!/^62\d{8,13}$/.test(phoneKey)) {
     return reply(request, json({ ok: false, error: "Nomor HP tidak valid." }, 400), env);
   }
@@ -109,20 +137,39 @@ export async function onRequest({ request, env }) {
     debtUrl.searchParams.set("select", "phone_key,data");
     debtUrl.searchParams.set("account_id", `eq.${accountId}`);
     debtUrl.searchParams.set("phone_key", `eq.${phoneKey}`);
-    debtUrl.searchParams.set("limit", "1");
+    debtUrl.searchParams.set("limit", "1000");
     const rows = await fetchSupabase(debtUrl.toString(), cfg.secretKey);
-    if (!rows.length) return reply(request, json({ ok: true, blocked: false, threshold: cfg.threshold }), env);
-
-    const record = rows[0]?.data;
-    const total = Number(record?.total);
-    const paid = Number(record?.paid);
-    if (!Number.isFinite(total) || !Number.isFinite(paid) || total < 0 || paid < 0) {
-      console.error("Debt gate: invalid total/paid values in matching Catat Hutang row.");
-      return reply(request, json({ ok: false, error: "Data hutang tidak dapat diverifikasi." }, 503), env);
+    // PostgREST biasanya membatasi satu respons menjadi 1000 baris. Jika batas
+    // tercapai, data mungkin terpotong; jangan pernah menganggap potongan data aman.
+    if (rows.length >= 1000) {
+      console.error("Debt gate: matching record query reached the 1000-row safety cap.");
+      return reply(request, json({ ok: false, error: "Terlalu banyak catatan untuk diverifikasi otomatis. Hubungi admin." }, 503), env);
     }
-    const remaining = Math.max(0, total - paid);
-    // Only a boolean is returned; names, item details and exact debt balances stay server-side.
-    return reply(request, json({ ok: true, blocked: remaining >= cfg.threshold, threshold: cfg.threshold }), env);
+    if (!rows.length) {
+      return reply(request, json({ ok: true, blocked: false, matched: false, threshold: cfg.threshold }), env);
+    }
+
+    // Baca seluruh catatan untuk akun + nomor yang sama. Jika satu nomor mempunyai
+    // lebih dari satu catatan hutang, sisa setiap catatan dijumlahkan agar tidak lolos
+    // hanya karena baris pertama kebetulan bernominal kecil.
+    let remaining = 0;
+    for (const row of rows) {
+      if (String(row?.phone_key || "") !== phoneKey) continue;
+      const record = row?.data;
+      const total = parseRupiahAmount(record?.total);
+      const paid = parseRupiahAmount(record?.paid);
+      if (!Number.isFinite(total) || !Number.isFinite(paid) || total < 0 || paid < 0) {
+        console.error("Debt gate: invalid total/paid values in matching Catat Hutang row.");
+        return reply(request, json({ ok: false, error: "Data hutang tidak dapat diverifikasi." }, 503), env);
+      }
+      remaining += Math.max(0, total - paid);
+      if (!Number.isFinite(remaining) || remaining > Number.MAX_SAFE_INTEGER) {
+        console.error("Debt gate: matching debt total is outside the safe numeric range.");
+        return reply(request, json({ ok: false, error: "Nominal catatan hutang tidak dapat diverifikasi." }, 503), env);
+      }
+    }
+    // Hanya boolean dan status kecocokan dikirim ke browser; nominal rinci tetap server-side.
+    return reply(request, json({ ok: true, blocked: remaining >= cfg.threshold, matched: true, threshold: cfg.threshold }), env);
   } catch (error) {
     console.error("Debt gate lookup failed:", String(error?.message || error).slice(0, 180));
     return reply(request, json({ ok: false, error: "Pemeriksaan hutang gagal. Akses order ditangguhkan." }, 503), env);

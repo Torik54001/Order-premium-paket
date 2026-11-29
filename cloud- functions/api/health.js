@@ -21,10 +21,11 @@ export async function onRequest({ request, env }) {
   const debtGateUrl = String(env?.CATAT_HUTANG_SUPABASE_URL || '').trim().replace(/\/+$/, '');
   const debtGateSecret = String(env?.CATAT_HUTANG_SUPABASE_SECRET_KEY || env?.CATAT_HUTANG_SUPABASE_SERVICE_ROLE_KEY || '').trim();
   const debtGateAccountCode = String(env?.CATAT_HUTANG_ACCOUNT_CODE || '').replace(/\D/g, '');
+  const debtGateThreshold = Number(env?.CATAT_HUTANG_THRESHOLD || 100000);
   const debtGateConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(debtGateUrl)
     && /^(sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_.-]+)$/.test(debtGateSecret)
-    && /^\d{8,16}$/.test(debtGateAccountCode);
-  const debtGateThreshold = Number(env?.CATAT_HUTANG_THRESHOLD || 100000);
+    && /^\d{8,16}$/.test(debtGateAccountCode)
+    && Number.isSafeInteger(debtGateThreshold) && debtGateThreshold > 0;
 
   let state = null;
   let telegramWebhookActive = false;

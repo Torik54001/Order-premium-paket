@@ -22,12 +22,15 @@ export async function onRequest({ request, env }) {
     const auth = String(subscription?.keys?.auth || "");
     const orderId = String(body?.orderId || "").trim().slice(0, 80);
     const requestId = String(body?.requestId || "").trim().slice(0, 80);
+    const deviceOnly = body?.deviceOnly === true;
 
-    if (!endpoint.startsWith("https://") || !p256dh || !auth || (!orderId && !requestId)) {
-      return respond( json({ ok: false, error: "Data langganan atau ID transaksi tidak lengkap" }, 400));
+    if (!endpoint.startsWith("https://") || !p256dh || !auth || (!orderId && !requestId && !deviceOnly)) {
+      return respond( json({ ok: false, error: "Data langganan atau penanda pendaftaran perangkat tidak lengkap" }, 400));
     }
 
-    const orderState = await readState();
+    // Pendaftaran perangkat boleh dilakukan sebelum transaksi pertama. Jika ID
+    // transaksi disertakan, tetap wajib membuktikan ID tersebut sudah terdaftar.
+    const orderState = (orderId || requestId) ? await readState() : null;
     if (orderId && !orderState.orderStatuses?.[orderId]) {
       return respond( json({ ok: false, error: "ID pesanan belum terdaftar di server. Buka kembali transaksi lalu coba lagi." }, 404));
     }
@@ -60,7 +63,10 @@ export async function onRequest({ request, env }) {
       saved: true,
       orderLinked: Boolean(orderId),
       topupLinked: Boolean(requestId),
-      message: "Notifikasi berhasil diaktifkan untuk transaksi ini."
+      deviceRegistered: true,
+      message: deviceOnly
+        ? "Perangkat berhasil didaftarkan. Transaksi akan ditautkan saat pesanan dibuat."
+        : "Notifikasi berhasil diaktifkan untuk transaksi ini."
     }));
   } catch (error) {
     return respond( json({
