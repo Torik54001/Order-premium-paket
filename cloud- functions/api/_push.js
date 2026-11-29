@@ -117,7 +117,7 @@ function payloadForPayment(orderId, updatedAt) {
     kind:'payment', orderId:id, status:'lunas', updatedAt:String(updatedAt||new Date().toISOString()),
     title:'Agen Suatu • Pembayaran Lunas',
     body:`Pembayaran transaksi ${id} telah dikonfirmasi lunas.`,
-    tag:`agen-payment-${id}-lunas`, url:'/', priority:'high', soundProfile:'urgent'
+    tag:`agen-payment-${id}-lunas-${Date.now()}`, url:'/', priority:'high', soundProfile:'urgent'
   };
 }
 

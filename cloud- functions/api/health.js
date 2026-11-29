@@ -1,5 +1,5 @@
 import { json, readState, getAdminId, getTelegramBotToken, getTelegramWebhookUrl, getTelegramWebhookSecret, tg } from "./_shared.js";
-import { ensureVapidKeys, readPushState } from "./_push.js";
+import { readPushState } from "./_push.js";
 
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") {
@@ -18,13 +18,6 @@ export async function onRequest({ request, env }) {
     try { return Boolean(getTelegramWebhookSecret(env)); }
     catch (_) { return false; }
   })();
-  const debtGateUrl = String(env?.CATAT_HUTANG_SUPABASE_URL || '').trim().replace(/\/+$/, '');
-  const debtGateSecret = String(env?.CATAT_HUTANG_SUPABASE_SECRET_KEY || env?.CATAT_HUTANG_SUPABASE_SERVICE_ROLE_KEY || '').trim();
-  const debtGateAccountCode = String(env?.CATAT_HUTANG_ACCOUNT_CODE || '').replace(/\D/g, '');
-  const debtGateConfigured = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(debtGateUrl)
-    && /^(sb_secret_[A-Za-z0-9_-]+|eyJ[A-Za-z0-9_.-]+)$/.test(debtGateSecret)
-    && /^\d{8,16}$/.test(debtGateAccountCode);
-  const debtGateThreshold = Number(env?.CATAT_HUTANG_THRESHOLD || 100000);
 
   let state = null;
   let telegramWebhookActive = false;
@@ -34,8 +27,6 @@ export async function onRequest({ request, env }) {
   try {
     // Membaca state untuk memastikan Cloud Function dapat mengakses Blob.
     state = await readState();
-    const healthOrigin = new URL(request.url).origin;
-    const pushKeys = await ensureVapidKeys(`${healthOrigin}/`);
     const pushState = await readPushState();
     try {
       const token = getTelegramBotToken(env);
@@ -65,9 +56,7 @@ export async function onRequest({ request, env }) {
       lastWebhookAt: String(state.lastWebhookAt || ""),
       lastWebhookUpdateId: Number(state.lastWebhookUpdateId || 0),
       lastWebhookAction: String(state.lastWebhookAction || ""),
-      debtGateConfigured,
-      debtGateThreshold: Number.isSafeInteger(debtGateThreshold) && debtGateThreshold > 0 ? debtGateThreshold : 100000,
-      webPushReady: Boolean(pushKeys?.publicKey && pushKeys?.privateKey && pushState?.vapidKeys?.publicKey && pushState?.vapidKeys?.privateKey),
+      webPushReady: Boolean(pushState?.vapidKeys?.publicKey && pushState?.vapidKeys?.privateKey),
       pushSubscribers: Object.keys(pushState?.subscriptions || {}).length,
       checkedAt: new Date().toISOString()
     });
@@ -88,8 +77,6 @@ export async function onRequest({ request, env }) {
       lastWebhookAt: String(state?.lastWebhookAt || ""),
       lastWebhookUpdateId: Number(state?.lastWebhookUpdateId || 0),
       lastWebhookAction: String(state?.lastWebhookAction || ""),
-      debtGateConfigured,
-      debtGateThreshold: Number.isSafeInteger(debtGateThreshold) && debtGateThreshold > 0 ? debtGateThreshold : 100000,
       webPushReady: false,
       error: String(error?.message || error).slice(0, 180)
     }, 503);

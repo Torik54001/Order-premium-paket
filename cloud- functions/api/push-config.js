@@ -16,14 +16,12 @@ export async function onRequest({ request, env }) {
   }
 
   const origin = request.headers.get("origin");
-  const validatedOrigin = getValidatedOrigin(request, env);
-  if (origin && !validatedOrigin) {
+  if (origin && !getValidatedOrigin(request, env)) {
     return respond( json({ ok: false, error: "Origin ditolak." }, 403));
   }
 
   try {
-    const subject = validatedOrigin ? `${validatedOrigin}/` : "https://pages.edgeone.ai/";
-    const keys = await ensureVapidKeys(subject);
+    const keys = await ensureVapidKeys();
     if (!keys?.publicKey) {
       throw new Error("Kunci Web Push belum berhasil dibuat.");
     }

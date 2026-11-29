@@ -22,10 +22,9 @@ export async function onRequest({ request, env }) {
     const auth = String(subscription?.keys?.auth || "");
     const orderId = String(body?.orderId || "").trim().slice(0, 80);
     const requestId = String(body?.requestId || "").trim().slice(0, 80);
-    const deviceOnly = body?.deviceOnly === true;
 
-    if (!endpoint.startsWith("https://") || !p256dh || !auth || (!orderId && !requestId && !deviceOnly)) {
-      return respond( json({ ok: false, error: "Data langganan atau tujuan pendaftaran tidak lengkap" }, 400));
+    if (!endpoint.startsWith("https://") || !p256dh || !auth || (!orderId && !requestId)) {
+      return respond( json({ ok: false, error: "Data langganan atau ID transaksi tidak lengkap" }, 400));
     }
 
     const orderState = await readState();
@@ -52,8 +51,6 @@ export async function onRequest({ request, env }) {
       subscription: { endpoint, keys: { p256dh, auth } },
       orderIds: Array.from(orderIds).slice(-50),
       topupIds: Array.from(topupIds).slice(-50),
-      deviceEnabled: true,
-      lastTestAt: String(current.lastTestAt || ""),
       updatedAt: new Date().toISOString()
     };
 
@@ -61,11 +58,9 @@ export async function onRequest({ request, env }) {
     return respond( json({
       ok: true,
       saved: true,
-      deviceSaved: true,
       orderLinked: Boolean(orderId),
       topupLinked: Boolean(requestId),
-      deviceOnly,
-      message: deviceOnly ? "Perangkat berhasil didaftarkan untuk Web Push." : "Notifikasi berhasil ditautkan ke transaksi."
+      message: "Notifikasi berhasil diaktifkan untuk transaksi ini."
     }));
   } catch (error) {
     return respond( json({

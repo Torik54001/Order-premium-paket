@@ -12,7 +12,6 @@ const defaultState = () => ({
   lastWebhookAt: '',
   lastWebhookUpdateId: 0,
   lastWebhookAction: '',
-  processedTelegramUpdateIds: [],
   telegramWebhookConfigHash: ''
 });
 
@@ -166,8 +165,7 @@ export async function readState() {
     ...data,
     orderStatuses: data.orderStatuses && typeof data.orderStatuses === "object" ? data.orderStatuses : {},
     topups: data.topups && typeof data.topups === "object" ? data.topups : {},
-    deletedOrderIds: Array.isArray(data.deletedOrderIds) ? data.deletedOrderIds : [],
-    processedTelegramUpdateIds: Array.isArray(data.processedTelegramUpdateIds) ? data.processedTelegramUpdateIds.filter(Number.isSafeInteger).slice(-500) : []
+    deletedOrderIds: Array.isArray(data.deletedOrderIds) ? data.deletedOrderIds : []
   };
 }
 

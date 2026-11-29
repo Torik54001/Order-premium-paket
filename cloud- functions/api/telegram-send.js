@@ -1,5 +1,3 @@
-import { randomUUID } from 'node:crypto';
-import { getStore } from '@edgeone/pages-blob';
 import {
   json,
   cors,
@@ -11,7 +9,6 @@ import {
  * Endpoint pengiriman pesanan Agen Suatu.
  * GET  : pemeriksaan endpoint dan Environment Variables (tanpa membocorkan token).
  * POST : kirim foto + caption pesanan ke chat admin melalui Telegram sendPhoto.
- * Kiriman wajib memiliki ID transaksi dan caption yang terbaca; ID yang sudah terkirim tidak dikirim ulang.
  *
  * Environment Variables wajib:
  *   TELEGRAM_BOT_TOKEN
@@ -102,56 +99,6 @@ export async function onRequest({ request, env }) {
     }, 400));
   }
 
-  const caption = String(form.get('caption') || '').trim();
-  const visibleCaption = caption
-    .replace(/<[^>]*>/g, ' ')
-    .replace(/&(?:nbsp|#160);/gi, ' ')
-    .replace(/&#(?:x[0-9a-f]+|[0-9]+);/gi, ' ')
-    .replace(/&amp;/gi, '&')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!visibleCaption) {
-    return respond(json({
-      ok: false,
-      error: 'Caption transaksi kosong. Foto tanpa keterangan tidak dikirim ke Telegram.'
-    }, 400));
-  }
-
-  const orderIdMatch = caption.match(/<b>\s*ID TRANSAKSI:\s*<\/b>\s*<code>(AS[A-Z0-9_-]{5,64})<\/code>/i);
-  const orderId = String(orderIdMatch?.[1] || '').toUpperCase();
-  if (!orderId) {
-    return respond(json({
-      ok: false,
-      error: 'ID transaksi tidak ditemukan pada caption. Pesan ditolak agar tidak mengirim notifikasi kosong.'
-    }, 400));
-  }
-
-  // Idempotensi server-side untuk menghindari foto/order yang sama dikirim ulang
-  // ketika tab, worker, atau jaringan mencoba mengulang POST yang hasilnya ambigu.
-  let outboundStore;
-  let outboundKey;
-  const attemptId = randomUUID();
-  try {
-    outboundStore = getStore({ name: 'agen-suatu-telegram-outbound', consistency: 'strong' });
-    outboundKey = `order-send-${orderId}`;
-    const existing = await outboundStore.get(outboundKey, { type: 'json', consistency: 'strong' });
-    if (existing?.state === 'sent' && Number(existing.messageId) > 0) {
-      return respond(json({ ok: true, duplicate: true, result: { message_id: Number(existing.messageId) } }));
-    }
-    if (existing?.state === 'sending') {
-      return respond(json({ ok: true, duplicate: true, pending: true, message: 'Pengiriman transaksi ini sedang/ pernah berjalan. Periksa chat admin sebelum mengulang.' }, 202));
-    }
-    await outboundStore.setJSON(outboundKey, {
-      state: 'sending', attemptId, startedAt: new Date().toISOString()
-    });
-    const claim = await outboundStore.get(outboundKey, { type: 'json', consistency: 'strong' });
-    if (claim?.attemptId !== attemptId) {
-      return respond(json({ ok: true, duplicate: true, pending: true, message: 'Pengiriman sedang dikunci oleh proses lain.' }, 202));
-    }
-  } catch (error) {
-    return respond(json({ ok: false, error: 'Kunci anti-duplikat Telegram belum dapat disimpan. Pesan tidak dikirim.' }, 503));
-  }
-
   // Chat tujuan dikunci dari Environment Variable server, bukan input browser.
   form.set('chat_id', adminId);
 
@@ -182,35 +129,11 @@ export async function onRequest({ request, env }) {
   }
 
   if (!telegramResponse.ok || telegramData?.ok !== true) {
-    const telegramErrorCode = Number(telegramData?.error_code || telegramResponse.status || 0);
-    // HTTP 4xx adalah penolakan eksplisit dari Telegram, sehingga request diketahui
-    // tidak diterima dan status boleh dibuka untuk percobaan manual setelah koreksi.
-    // HTTP 5xx tetap ambigu: pesan mungkin sudah diproses sebelum respons gagal.
-    if ((telegramResponse.status >= 400 && telegramResponse.status < 500) || telegramErrorCode === 429) {
-      await outboundStore.setJSON(outboundKey, {
-        state: 'rejected', rejectedAt: new Date().toISOString(), errorCode: telegramErrorCode
-      }).catch(() => {});
-    }
     return respond(json({
       ok: false,
       error: String(telegramData?.description || `Telegram HTTP ${telegramResponse.status}`).slice(0, 220),
       error_code: telegramData?.error_code || telegramResponse.status
     }, 502));
-  }
-
-  const sentMessageId = Number(telegramData?.result?.message_id || 0);
-  if (!sentMessageId) {
-    // Respons sukses tanpa message_id bersifat ambigu. State tetap 'sending',
-    // sehingga pengulangan tidak otomatis mengirim foto yang sama lagi.
-    return respond(json({ ok: true, pending: true, message: 'Telegram belum mengembalikan ID pesan. Periksa chat admin sebelum mengulang.' }, 202));
-  }
-  try {
-    await outboundStore.setJSON(outboundKey, {
-      state: 'sent', messageId: sentMessageId, sentAt: new Date().toISOString()
-    });
-  } catch (_) {
-    // Pengiriman mungkin sudah diterima Telegram; jangan biarkan browser mengulang POST.
-    return respond(json({ ok: true, pending: true, message: 'Telegram menerima pesanan, tetapi catatan anti-duplikat belum tersimpan. Periksa chat admin.' }, 202));
   }
 
   return respond(json(telegramData, 200));

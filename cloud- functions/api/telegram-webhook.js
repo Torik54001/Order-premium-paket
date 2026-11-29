@@ -84,7 +84,6 @@ export async function onRequest({ request, env }) {
     if (!s.orderStatuses) s.orderStatuses = {};
     if (!s.topups) s.topups = {};
     if (!Array.isArray(s.deletedOrderIds)) s.deletedOrderIds = [];
-    if (!Array.isArray(s.processedTelegramUpdateIds)) s.processedTelegramUpdateIds = [];
   } catch (error) {
     return json({
       ok: false,
@@ -96,13 +95,6 @@ export async function onRequest({ request, env }) {
   const data = String(cq.data || '').slice(0, 256);
   const now = new Date().toISOString();
   const updateId = Number(update.update_id || 0);
-  const hasSafeUpdateId = Number.isSafeInteger(updateId) && updateId > 0;
-  if (hasSafeUpdateId && s.processedTelegramUpdateIds.includes(updateId)) {
-    return json({ ok: true, ignored: true, duplicateUpdate: true });
-  }
-  if (hasSafeUpdateId) {
-    s.processedTelegramUpdateIds = [...s.processedTelegramUpdateIds, updateId].slice(-500);
-  }
   // Jejak callback hanya metadata operasional; tidak menyimpan token, secret,
   // isi pesan pelanggan, atau ID admin ke status yang dibaca browser.
   s.lastWebhookAt = now;
