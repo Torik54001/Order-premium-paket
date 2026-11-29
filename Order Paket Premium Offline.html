@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | v15.5.2 Fullscreen Original Scale & Push Ready</title>
+  <title>Order Paket Premium - Agen Suatu | v15.5.0 PIN & Price Access</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -1591,86 +1591,6 @@ body.history-detail-open{overflow:hidden}
   @media(prefers-reduced-motion:reduce){.product-pin-sheet{animation:none}}
 </style>
 
-
-<style id="v15-5-2-fullscreen-original-scale">
-  /* Pada HP, mode Desktop memakai kerangka selebar layar dan navigasi bawah.
-     Ukuran kartu, tombol, teks, dan jarak mengikuti skala asli mode Biasa v15.5.0. */
-  @media (max-width: 767px) {
-    body[data-layout-mode="desktop"] > .container {
-      display: block !important;
-      width: 100% !important;
-      max-width: 760px !important;
-      margin: 0 auto !important;
-      padding: 10px 12px calc(112px + env(safe-area-inset-bottom)) !important;
-      box-sizing: border-box !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-bottom-nav {
-      position: fixed !important;
-      z-index: 9990 !important;
-      left: 50% !important;
-      right: auto !important;
-      top: auto !important;
-      bottom: calc(10px + env(safe-area-inset-bottom)) !important;
-      transform: translateX(-50%) !important;
-      width: min(94vw, 650px) !important;
-      max-width: calc(100vw - 16px) !important;
-      display: grid !important;
-      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      flex-direction: initial !important;
-      gap: 3px !important;
-      padding: 7px 6px !important;
-      border-radius: 19px !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-nav-item {
-      width: auto !important;
-      min-width: 0 !important;
-      min-height: 53px !important;
-      display: flex !important;
-      flex-direction: column !important;
-      align-items: center !important;
-      justify-content: center !important;
-      gap: 3px !important;
-      padding: 7px 3px !important;
-      font-size: 10px !important;
-      line-height: 1.15 !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-nav-item > span:not(.cyber-nav-icon) { display: inline !important; }
-    body[data-layout-mode="desktop"] .cyber-nav-icon { font-size: 19px !important; }
-    body[data-layout-mode="desktop"] .container > header,
-    body[data-layout-mode="desktop"] #page-menu,
-    body[data-layout-mode="desktop"] #page-riwayat,
-    body[data-layout-mode="desktop"] #page-notifikasi,
-    body[data-layout-mode="desktop"] #page-profil,
-    body[data-layout-mode="desktop"] #page-pengaturan {
-      width: 100% !important;
-      max-width: none !important;
-      margin-left: 0 !important;
-      margin-right: 0 !important;
-    }
-    body[data-layout-mode="desktop"] #mainContainer {
-      width: 100% !important;
-      max-width: none !important;
-      padding: 18px !important;
-    }
-    /* Skala provider kembali satu kolom seperti mode HP asli, bukan kartu mini dua kolom. */
-    body[data-layout-mode="desktop"] #providerGrid,
-    body[data-layout-mode="desktop"] #produkList,
-    body[data-layout-mode="desktop"] #riwayatListContainer,
-    body[data-layout-mode="desktop"] #notificationActivityList {
-      grid-template-columns: minmax(0, 1fr) !important;
-      max-height: none !important;
-      overflow: visible !important;
-    }
-    body[data-layout-mode="desktop"] .cyber-page-head { padding: 12px 4px 20px !important; }
-    body[data-layout-mode="desktop"] .cyber-panel { padding: 16px !important; }
-    body[data-layout-mode="desktop"] { padding-bottom: 24px !important; }
-  }
-  @media (max-width: 560px) {
-    body[data-layout-mode="desktop"] #mainContainer { padding: 12px !important; }
-  }
-  @media (prefers-reduced-motion: reduce) { .debt-gate-emblem { animation: none; } }
-</style>
-
 </head>
 <body class="min-h-screen pb-12 antialiased transition-colors duration-300">
 <div class="container mx-auto">
@@ -2247,7 +2167,7 @@ body.history-detail-open{overflow:hidden}
       <span class="cyber-setting-icon">◇</span>
       <div class="flex-1 min-w-0">
         <h2>Versi aplikasi</h2>
-        <p>Antarmuka Cyberpunk • V15.5.2 Debt Guard & Fullscreen</p>
+        <p>Antarmuka Cyberpunk • V15.5.0 Price & History Sync</p>
       </div>
       <span class="cyber-pill">V7 UI</span>
     </div>
@@ -2533,12 +2453,9 @@ body.history-detail-open{overflow:hidden}
     return fetchWithTimeout(url.toString(), options, 9000, 1);
   }
 
-  // WEB PUSH: kunci server diinisialisasi otomatis, perangkat didaftarkan walau belum ada order aktif.
+  // WEB PUSH: konfigurasi publik dan Service Worker dipanaskan di awal halaman.
+  // Izin Chrome diminta pada interaksi pertama pengguna; tidak ada tombol HTML khusus.
   let agenPushPreparedPromise = null;
-  let agenPushConfigState = 'loading';
-  let agenPushConfigError = '';
-  let agenPushDeviceState = 'not-linked';
-  let agenPushDeviceError = '';
   function agenPushDecodePublicKey(base64Url) {
     const normalized = String(base64Url || '').replace(/-/g, '+').replace(/_/g, '/');
     const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
@@ -2559,17 +2476,11 @@ body.history-detail-open{overflow:hidden}
         if (!config?.ok || !config?.publicKey) {
           throw new Error(config?.error || 'Layanan notifikasi belum siap. Silakan coba lagi.');
         }
-        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.2-push-device', { updateViaCache: 'none' });
+        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
         await navigator.serviceWorker.ready;
-        agenPushConfigState = 'ready';
-        agenPushConfigError = '';
-        renderNotificationPage();
         return { config, registration };
       })().catch(error => {
-        agenPushConfigState = 'error';
-        agenPushConfigError = String(error?.message || error).slice(0, 180);
         agenPushPreparedPromise = null;
-        renderNotificationPage();
         throw error;
       });
     }
@@ -2596,23 +2507,6 @@ body.history-detail-open{overflow:hidden}
     return { registration: prepared.registration, subscription };
   }
 
-  async function agenPushRegisterDevice(subscription) {
-    if (!subscription?.endpoint) throw new Error('Langganan perangkat belum tersedia.');
-    const response = await fetchWithTimeout(`${AGEN_API_BASE}/push-subscribe`, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      cache: 'no-store', credentials: 'same-origin',
-      body: JSON.stringify({ subscription: subscription.toJSON ? subscription.toJSON() : subscription, deviceOnly: true })
-    }, 10000, 1);
-    if (response?.ok !== true || response?.saved !== true) {
-      throw new Error(response?.error || 'Server belum menyimpan langganan perangkat.');
-    }
-    agenPushDeviceState = 'ready';
-    agenPushDeviceError = '';
-    renderNotificationPage();
-    return true;
-  }
-
   async function agenPushAutoLink(target) {
     const orderId = String(target?.orderId || '').trim();
     const requestId = String(target?.requestId || '').trim();
@@ -2625,17 +2519,13 @@ body.history-detail-open{overflow:hidden}
 
     if (orderId) {
       orderMeta = orderHistoryRead().find(item => String(item?.orderId || '') === orderId) || {};
-      // Pada order baru, metadata sudah didaftarkan sebelum antrean dikirim.
-      // Pada pemulihan / startup, tetap daftarkan ulang agar data server lengkap.
-      if (target?.serverRegistered !== true) {
-        const registerPayload = await orderStatusRequest('POST', {
-          action: 'registerOrder', orderId,
-          paymentMode: String(orderMeta.bayar || target?.paymentMode || ''),
-          customerPhone: String(orderMeta.nomor || target?.customerPhone || ''),
-          createdAt: String(orderMeta.dibuatPada || target?.createdAt || '')
-        });
-        if (registerPayload?.ok !== true) return false;
-      }
+      const registerPayload = await orderStatusRequest('POST', {
+        action: 'registerOrder', orderId,
+        paymentMode: String(orderMeta.bayar || target?.paymentMode || ''),
+        customerPhone: String(orderMeta.nomor || target?.customerPhone || ''),
+        createdAt: String(orderMeta.dibuatPada || target?.createdAt || '')
+      });
+      if (registerPayload?.ok !== true) return false;
     }
 
     const response = await fetchWithTimeout(`${AGEN_API_BASE}/push-subscribe`, {
@@ -2658,32 +2548,24 @@ body.history-detail-open{overflow:hidden}
 
   async function agenPushLinkKnownTransactions() {
     try {
-      const ready = await agenPushGetSubscription();
-      if (!ready?.subscription) return false;
-      await agenPushRegisterDevice(ready.subscription);
+      await agenPushGetSubscription();
       const orders = orderHistoryRead()
         .filter(item => ['pending', 'diproses'].includes(String(item?.status || 'pending').toLowerCase()))
         .slice(0, 20);
       const topups = topupReadRequests()
         .filter(item => item && String(item.status || '').toLowerCase() === 'pending' && item.id)
         .slice(0, 20);
-      for (const item of orders) await agenPushAutoLink({ orderId: item.orderId });
-      for (const item of topups) await agenPushAutoLink({ requestId: item.id });
+      await Promise.allSettled([
+        ...orders.map(item => agenPushAutoLink({ orderId: item.orderId })),
+        ...topups.map(item => agenPushAutoLink({ requestId: item.id }))
+      ]);
       const savedTopupId = String(window.__agenLastTopupPushId || localStorage.getItem('agenSuatu_lastTopupPushId') || '').trim();
       if (savedTopupId) {
         const linked = await agenPushAutoLink({ requestId: savedTopupId });
         if (linked) localStorage.removeItem('agenSuatu_lastTopupPushId');
       }
-      agenPushDeviceState = 'ready';
-      agenPushDeviceError = '';
-      renderNotificationPage();
-      return true;
     } catch (error) {
-      agenPushDeviceState = 'error';
-      agenPushDeviceError = String(error?.message || error).slice(0, 180);
-      renderNotificationPage();
-      console.info('Penautan Web Push belum selesai:', error?.message || error);
-      return false;
+      console.info('Penautan Web Push otomatis belum selesai:', error?.message || error);
     }
   }
 
@@ -2715,12 +2597,11 @@ body.history-detail-open{overflow:hidden}
     if (permission !== 'granted') { renderNotificationPage(); return false; }
     try {
       await agenPreparePush();
-      const linked = await agenPushLinkKnownTransactions();
-      if (!linked || agenPushDeviceState !== 'ready') {
-        throw new Error(agenPushDeviceError || 'Server belum menyimpan langganan perangkat.');
-      }
+      const ready = await agenPushGetSubscription();
+      if (!ready?.subscription) throw new Error('Langganan Web Push belum berhasil dibuat.');
+      await agenPushLinkKnownTransactions();
       renderNotificationPage();
-      topupShowToast('Push server aktif. Perangkat tersimpan dan transaksi akan ditautkan otomatis.', 'success');
+      topupShowToast('Notifikasi perangkat aktif. Transaksi baru akan ditautkan otomatis.', 'success');
       return true;
     } catch (error) {
       renderNotificationPage();
@@ -2792,8 +2673,6 @@ body.history-detail-open{overflow:hidden}
   }
 
   const WA_ADMIN = "62817320851";
-  const DEBT_PHONE_PROVIDERS = ['telkomsel', 'indosat', 'xl', 'axis', 'three', 'byu', 'ewallet', 'sfren'];
-  let debtGateCheckInFlight = false;
   const QRIS_BASE_VALID = "00020101021126570011ID.DANA.WWW011893600915300020774002090002077400303UMI51440014ID.CO.QRIS.WWW0215ID10254655255390303UMI5204549953033605802ID5910Agen_Suatu600451036105711856304D3D9";
   const HARI_INDO = ['minggu', 'senin', 'selasa', 'rabu', 'kamis', 'jumat', 'sabtu'];
 
@@ -3499,86 +3378,6 @@ body.history-detail-open{overflow:hidden}
     button.innerText = label || 'LANJUT ›';
   }
 
-  function debtGateNormalizePhone(value) {
-    let digits = String(value || '').replace(/\D/g, '');
-    if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-    else if (digits.startsWith('8')) digits = '62' + digits;
-    return digits;
-  }
-
-  function showDebtAccessGate(reason, phone) {
-    const overlay = document.getElementById('debtAccessGate');
-    const title = document.getElementById('debtGateTitle');
-    const message = document.getElementById('debtGateMessage');
-    const contact = document.getElementById('debtGateContact');
-    const blocked = reason === 'blocked';
-    if (title) title.textContent = blocked ? 'AKSES DITANGGUHKAN' : 'VERIFIKASI DITAHAN';
-    if (message) message.textContent = blocked
-      ? 'Sisa hutang pada nomor ini telah mencapai atau melewati batas Rp100.000. Silakan klik Hubungi Admin untuk melunasi. Anda belum bisa order saat ini.'
-      : 'Status hutang belum dapat diverifikasi oleh server. Demi keamanan, akses order ditangguhkan sementara. Silakan hubungi admin.';
-    if (contact) {
-      const nama = String(getNamaInput()?.value || '').trim() || 'Pelanggan';
-      const nomor = String(phone || getNomorInput()?.value || '').trim();
-      const text = blocked
-        ? `Halo Admin Agen Suatu, saya ${nama} dengan nomor ${nomor} ingin melunasi catatan hutang agar akses order dapat dibuka kembali.`
-        : `Halo Admin Agen Suatu, saya ${nama} dengan nomor ${nomor}. Pemeriksaan hutang pada aplikasi Order Paket belum berhasil. Mohon bantu periksa akses saya.`;
-      contact.href = `https://wa.me/${WA_ADMIN}?text=${encodeURIComponent(text)}`;
-    }
-    if (overlay) {
-      overlay.classList.remove('hidden');
-      overlay.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('debt-gate-open');
-    }
-  }
-
-  async function checkDebtGateBeforeContinue(phone, button = null) {
-    if (!DEBT_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) return true;
-    if (debtGateCheckInFlight) return false;
-    const normalizedPhone = debtGateNormalizePhone(phone);
-    if (!/^62\d{8,13}$/.test(normalizedPhone)) {
-      showDebtAccessGate('unavailable', phone);
-      return false;
-    }
-
-    debtGateCheckInFlight = true;
-    if (button) setStep2ButtonState(button, true, 'MEMERIKSA TUNGGAKAN…');
-    const controller = typeof AbortController === 'function' ? new AbortController() : null;
-    const timeout = controller ? window.setTimeout(() => controller.abort(), 12000) : null;
-    try {
-      const response = await fetch('/api/debt-check', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        cache: 'no-store',
-        credentials: 'same-origin',
-        body: JSON.stringify({ phone: normalizedPhone }),
-        ...(controller ? { signal: controller.signal } : {})
-      });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || !result || result.ok !== true) {
-        showDebtAccessGate('unavailable', phone);
-        return false;
-      }
-      const thresholdLabel = document.querySelector('.debt-gate-threshold');
-      const verifiedThreshold = Number(result.threshold);
-      if (thresholdLabel && Number.isSafeInteger(verifiedThreshold) && verifiedThreshold > 0) {
-        thresholdLabel.textContent = `BATAS TUNGGAKAN PEMESANAN: RP${verifiedThreshold.toLocaleString('id-ID')}`;
-      }
-      if (result.blocked === true) {
-        showDebtAccessGate('blocked', phone);
-        return false;
-      }
-      return true;
-    } catch (error) {
-      console.warn('Pemeriksaan hutang gagal:', error?.message || error);
-      showDebtAccessGate('unavailable', phone);
-      return false;
-    } finally {
-      if (timeout) window.clearTimeout(timeout);
-      debtGateCheckInFlight = false;
-      if (button) setStep2ButtonState(button, false, 'LANJUT ›');
-    }
-  }
-
   function prepareStep3Catalog() {
     if (!step3AccessGranted || !curProv) return;
     try {
@@ -3855,10 +3654,8 @@ body.history-detail-open{overflow:hidden}
     const btnLanjut = e?.target?.closest('button') || document.getElementById('btnLanjutStep2');
     if (btnLanjut?.disabled) return;
 
-    // Kunci PIN yang aktif tetap diprioritaskan; setelah itu cek tunggakan nomor sebelum PIN dibuka.
+    // Semua provider wajib melewati PIN. E-Wallet memakai kelompok PIN tersendiri.
     if (renderProductPinLockout()) return;
-    const debtAllowed = await checkDebtGateBeforeContinue(nomorVal, btnLanjut);
-    if (!debtAllowed) return;
     openProductPinModal(curProv === 'ewallet' ? 'ewallet' : 'product');
   }
 
@@ -4877,7 +4674,7 @@ body.history-detail-open{overflow:hidden}
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return null;
     if (!orderQueueWorkerPromise) {
       orderQueueWorkerPromise = (async () => {
-        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.2-push-device', { updateViaCache: 'none' });
+        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
         orderQueueWorkerRegistration = registration;
         if (!agenSwControllerChangeHandlerInstalled && navigator.serviceWorker) {
           agenSwControllerChangeHandlerInstalled = true;
@@ -5577,12 +5374,6 @@ body.history-detail-open{overflow:hidden}
       return;
     }
 
-    // Pemeriksaan ulang tepat sebelum order dikirim untuk mencegah status hutang berubah di tengah proses.
-    if (DEBT_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) {
-      const debtStillAllowed = await checkDebtGateBeforeContinue(nomorVal);
-      if (!debtStillAllowed) return;
-    }
-
     const e = evt || window.event;
     const btnKirim = e?.currentTarget?.closest?.('button') || e?.target?.closest?.('button') || document.querySelector('button[onclick*="sendWA"]');
     if (window.__agenOrderSending || (btnKirim && btnKirim.hasAttribute('disabled'))) return;
@@ -5920,12 +5711,6 @@ body.history-detail-open{overflow:hidden}
     // menekan tombol Lunaskan dari pesan Telegram. Kegagalan registrasi tidak
     // membatalkan antrean lokal karena callback juga memeriksa caption pesan.
     await orderStatusRegister(newOrderData);
-    // Tautkan push sebelum worker mengirim foto ke Telegram agar callback admin
-    // yang sangat cepat sekalipun tidak mendahului pendaftaran perangkat/order.
-    if ('Notification' in window && Notification.permission === 'granted') {
-      try { await agenPushAutoLink({ orderId, serverRegistered: true }); }
-      catch (pushLinkError) { console.info('Penautan push awal order:', pushLinkError?.message || pushLinkError); }
-    }
     lastReceiptData = {...newOrderData, nominal:selectedOrderTotal, totalBayar:selectedOrderTotal, lokasi:userLocation};
 
     // 4. Worker akan meneruskan pengiriman setelah halaman ditinggalkan.
@@ -7641,27 +7426,30 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
     }
   }
 
-  // Tes end-to-end: server EdgeOne mengirim Web Push melalui VAPID ke perangkat ini.
+  // Tes jalur notifikasi native yang juga dipakai ketika Web Push tiba di latar.
+  // Ini menguji suara kanal Android + getar; halaman tidak dapat memilih volume.
   async function testOrderBackgroundNotification() {
     try {
       if (!('Notification' in window) || Notification.permission !== 'granted') {
-        throw new Error('Izin notifikasi belum aktif. Tekan Aktifkan Notifikasi terlebih dahulu.');
+        throw new Error('Izin notifikasi belum aktif. Izinkan notifikasi situs terlebih dahulu.');
       }
-      const ready = await agenPushGetSubscription();
-      if (!ready?.subscription) throw new Error('Langganan perangkat belum tersedia.');
-      await agenPushRegisterDevice(ready.subscription);
-      const response = await fetchWithTimeout(`${AGEN_API_BASE}/push-test`, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        cache: 'no-store', credentials: 'same-origin',
-        body: JSON.stringify({ subscription: ready.subscription.toJSON() })
-      }, 12000, 1);
-      if (response?.ok !== true || response?.sent !== true) {
-        throw new Error(response?.error || 'Server gagal mengirim Web Push uji.');
-      }
-      topupShowToast('Web Push uji sudah dikirim oleh server. Periksa notifikasi Android.', 'success');
+      const registration = await orderQueueRegisterWorker();
+      if (!registration?.showNotification) throw new Error('Service Worker belum siap. Muat ulang aplikasi lalu coba lagi.');
+      await registration.showNotification('AGEN SUATU • TES NOTIFIKASI LATAR', {
+        body: 'Tes suara kanal sistem dan getaran kuat. Jika tidak berbunyi, periksa suara notifikasi Chrome/Agen Suatu di pengaturan Android.',
+        icon: './notification-icon.png',
+        badge: './notification-badge.png',
+        tag: `agen-suatu-test-${Date.now()}`,
+        timestamp: Date.now(),
+        renotify: true,
+        silent: false,
+        vibrate: [500, 140, 500, 140, 900, 220, 600],
+        requireInteraction: true,
+        data: {url:'/'}
+      });
+      topupShowToast('Tes notifikasi sistem dikirim. Periksa suara dan getar perangkat.', 'success');
     } catch (error) {
-      topupShowToast(String(error?.message || 'Tes Web Push gagal.'), 'info');
+      topupShowToast(String(error?.message || 'Tes notifikasi latar gagal.'), 'info');
     }
   }
 
@@ -8203,11 +7991,6 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
 
     try {
       await orderStatusRequest('POST', {action:'registerTopup', requestId, nominal:amount});
-      // Simpan kaitan push sebelum permintaan top-up masuk Telegram.
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try { await agenPushAutoLink({ requestId }); }
-        catch (pushLinkError) { console.info('Penautan push awal top-up:', pushLinkError?.message || pushLinkError); }
-      }
       const form = new FormData();
       form.append('photo', topupProofFile, topupProofFile.name || 'bukti-topup.jpg');
       form.append('caption', caption);
@@ -8439,19 +8222,11 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
     const help = document.getElementById('notificationPermissionHelp');
     if (title && detail) {
       if (permission === 'granted') {
-        if (agenPushDeviceState === 'ready') {
-          title.textContent = 'Push server terhubung';
-          detail.textContent = 'Izin browser aktif dan langganan perangkat sudah tersimpan di server EdgeOne. Order dan top-up baru dapat ditautkan ke perangkat ini.';
-          if (icon) icon.textContent = '✓';
-          if (activateButton) { activateButton.textContent = '✓ Sambungkan Ulang / Uji Push'; activateButton.disabled = false; }
-          if (help) help.textContent = 'Tes Notifikasi mengirim Web Push sungguhan dari server EdgeOne.';
-        } else {
-          title.textContent = agenPushDeviceState === 'error' || agenPushConfigState === 'error' ? 'Push server belum terhubung' : 'Menghubungkan Push Server';
-          detail.textContent = agenPushDeviceError || agenPushConfigError || 'Izin browser aktif. Aplikasi sedang mendaftarkan perangkat ke server EdgeOne.';
-          if (icon) icon.textContent = '!';
-          if (activateButton) { activateButton.textContent = '⚡ Sambungkan Push Server'; activateButton.disabled = false; }
-          if (help) help.textContent = 'Tekan sambungkan ulang dan pastikan API serta Blob EdgeOne aktif.';
-        }
+        title.textContent = 'Izin notifikasi aktif';
+        detail.textContent = 'Service Worker siap menerima Web Push untuk transaksi yang ditautkan.';
+        if (icon) icon.textContent = '✓';
+        if (activateButton) { activateButton.textContent = '✓ Periksa / Sambungkan Ulang Push'; activateButton.disabled = false; }
+        if (help) help.textContent = 'Mode heads-up, suara, dan volume tetap mengikuti kanal notifikasi Android/Chrome.';
       } else if (permission === 'denied') {
         title.textContent = 'Izin diblokir oleh browser';
         detail.textContent = 'Browser tidak mengizinkan situs meminta ulang setelah izin diblokir.';
@@ -8608,19 +8383,6 @@ ${saldoBreakdownRows}<div class="total"><span>${esc(receiptTotalCaption)}</span>
 
 
 
-
-
-<div id="debtAccessGate" class="debt-access-gate hidden" role="alertdialog" aria-modal="true" aria-labelledby="debtGateTitle" aria-describedby="debtGateMessage" aria-hidden="true">
-  <section class="debt-gate-card">
-    <div class="debt-gate-emblem" aria-hidden="true">!</div>
-    <div class="debt-gate-kicker">Agen Suatu • Pemeriksaan Keuangan</div>
-    <h2 class="debt-gate-title" id="debtGateTitle">AKSES DITANGGUHKAN</h2>
-    <p class="debt-gate-message" id="debtGateMessage">Nomor ini memiliki sisa hutang yang telah mencapai batas pembelian.</p>
-    <div class="debt-gate-threshold">BATAS TUNGGAKAN PEMESANAN: RP100.000</div>
-    <a id="debtGateContact" class="debt-gate-contact" href="https://wa.me/62817320851" target="_blank" rel="noopener noreferrer">HUBUNGI ADMIN UNTUK MELUNASI <span aria-hidden="true">›</span></a>
-    <p class="debt-gate-foot">Akses order akan tetap ditangguhkan sampai pelunasan diverifikasi oleh admin. Pemeriksaan ini tidak dapat dilewati dari halaman ini.</p>
-  </section>
-</div>
 
 </body>
 </html>
