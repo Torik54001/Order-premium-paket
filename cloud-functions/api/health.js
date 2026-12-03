@@ -19,6 +19,13 @@ export async function onRequest({ request, env }) {
     catch (_) { return false; }
   })();
 
+  const debtSupabaseUrl = String(env?.CATAT_HUTANG_SUPABASE_URL || env?.SUPABASE_URL || '').trim();
+  const debtSupabaseKey = String(env?.CATAT_HUTANG_SUPABASE_SECRET_KEY || env?.CATAT_HUTANG_SUPABASE_SERVICE_ROLE_KEY || env?.SUPABASE_SECRET_KEY || env?.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+  const debtAccountCode = String(env?.CATAT_HUTANG_ACCOUNT_CODE || env?.CATATAN_BOOTSTRAP_ACCOUNT_ID || '085182819967').trim();
+  const debtThresholdRaw = Number(env?.CATAT_HUTANG_THRESHOLD ?? 100000);
+  const debtThreshold = Number.isSafeInteger(debtThresholdRaw) && debtThresholdRaw >= 0 ? debtThresholdRaw : 100000;
+  const debtGateConfigured = Boolean(debtSupabaseUrl && debtSupabaseKey && /^\d{8,16}$/.test(debtAccountCode));
+
   let state = null;
   let telegramWebhookActive = false;
   let telegramWebhookPendingUpdates = null;
@@ -58,6 +65,9 @@ export async function onRequest({ request, env }) {
       lastWebhookAction: String(state.lastWebhookAction || ""),
       webPushReady: Boolean(pushState?.vapidKeys?.publicKey && pushState?.vapidKeys?.privateKey),
       pushSubscribers: Object.keys(pushState?.subscriptions || {}).length,
+      debtGateConfigured,
+      debtCheckConfigured: debtGateConfigured,
+      debtThreshold,
       checkedAt: new Date().toISOString()
     });
   } catch (error) {
@@ -78,6 +88,9 @@ export async function onRequest({ request, env }) {
       lastWebhookUpdateId: Number(state?.lastWebhookUpdateId || 0),
       lastWebhookAction: String(state?.lastWebhookAction || ""),
       webPushReady: false,
+      debtGateConfigured,
+      debtCheckConfigured: debtGateConfigured,
+      debtThreshold,
       error: String(error?.message || error).slice(0, 180)
     }, 503);
   }

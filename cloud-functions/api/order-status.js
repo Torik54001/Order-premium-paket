@@ -35,7 +35,7 @@ export async function onRequest({ request, env }) {
         if (!deleted.has(id) && entry && typeof entry === 'object') {
           // Jangan kirim nomor telepon, mode pembayaran, atau metadata privat ke browser.
           const safeEntry = {};
-          for (const field of ['status', 'handler', 'updatedAt', 'claimUpdateId', 'claimedAt', 'paymentMode', 'paymentStatus', 'paymentStatusSource', 'paymentUpdatedAt', 'paymentUpdateId']) {
+          for (const field of ['status', 'handler', 'updatedAt', 'claimUpdateId', 'claimedAt', 'paymentMode', 'paymentStatus', 'paymentStatusSource', 'paymentUpdatedAt', 'paymentUpdateId', 'sendStatus', 'sendError', 'sendUpdatedAt', 'sendAttempts', 'telegramMessageId']) {
             if (entry[field] !== undefined) safeEntry[field] = entry[field];
           }
           statuses[id] = safeEntry;
@@ -46,7 +46,7 @@ export async function onRequest({ request, env }) {
         const entry = state.topups?.[id];
         if (entry && typeof entry === 'object') {
           const safeEntry = {};
-          for (const field of ['status', 'nominal', 'bonusPoints', 'updatedAt']) {
+          for (const field of ['status', 'nominal', 'bonusPoints', 'updatedAt', 'sendStatus', 'sendError', 'sendUpdatedAt', 'sendAttempts', 'telegramMessageId']) {
             if (entry[field] !== undefined) safeEntry[field] = entry[field];
           }
           topups[id] = safeEntry;
@@ -94,8 +94,12 @@ export async function onRequest({ request, env }) {
       const customerPhone = String(body.customerPhone || '').replace(/\D/g, '').slice(0, 16);
       const createdAt = String(body.createdAt || '').trim().slice(0, 40);
 
+      const now = new Date().toISOString();
       state.orderStatuses[id] = {
         ...previous,
+        status: previous.status || 'pending',
+        sendStatus: previous.sendStatus || 'queued',
+        sendUpdatedAt: previous.sendUpdatedAt || now,
         ...(paymentMode ? { paymentMode } : {}),
         ...(customerPhone ? { customerPhone } : {}),
         ...(createdAt && !previous.createdAt ? { createdAt } : {})
@@ -106,6 +110,9 @@ export async function onRequest({ request, env }) {
       state.topups[id] ||= {
         status: 'pending',
         nominal: Number(body.nominal) || 0,
+        sendStatus: 'queued',
+        sendUpdatedAt: new Date().toISOString(),
+        createdAt: String(body.createdAt || '').trim().slice(0, 40),
         updatedAt: new Date().toISOString()
       };
     } else if (body.action === 'hideOrders') {
