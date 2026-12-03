@@ -9,7 +9,8 @@ const DB_NAME = 'AgenSuatuOrderQueueDB';
 const STORE_NAME = 'orders';
 const SETTINGS_STORE = 'settings';
 const SYNC_TAG = 'agen-suatu-order-sync';
-const AGEN_SW_BUILD = '2026-11-15-v15.5.0-scoped-pin-price-layout';
+const AGEN_SW_BUILD = '2026-12-03-v15.5.6-edgeone-telegram-debt';
+const MAX_QUEUE_AGE_MS = 30 * 60 * 1000;
 
 function openQueueDB() {
   return new Promise((resolve, reject) => {
@@ -206,6 +207,18 @@ async function sendOneQueuedJob(orderId) {
       return;
     }
 
+    if (response.status === 410 || payload?.status === 'expired') {
+      const expired = await updateJob(orderId, current => ({
+        ...current,
+        status: 'expired',
+        photoBlob: null,
+        nextAttemptAt: 0,
+        lastError: String(payload?.error || 'Antrean sudah kedaluwarsa dan tidak dikirim.').slice(0, 180)
+      }));
+      if (expired) await notifyClients(expired);
+      return;
+    }
+
     // HTTP 5xx / payload rusak bersifat ambigu: server/proxy mungkin sudah
     // memproses request sebelum gagal merespons. Jangan refund atau kirim ulang.
     if (response.status >= 500 || payload?.ok !== false) {
@@ -245,11 +258,30 @@ async function isAutomaticServerSyncEnabled() {
   try {
     const db = await openQueueDB();
     return await new Promise((resolve, reject) => {
-      const request = db.transaction(SETTINGS_STORE, 'readonly').objectStore(SETTINGS_STORE).get('autoServerSync');
-      request.onsuccess = () => resolve(request.result ? request.result.value !== false : true);
-      request.onerror = () => reject(request.error || new Error('Gagal membaca pengaturan Server otomatis.'));
+      const store = db.transaction(SETTINGS_STORE, 'readonly').objectStore(SETTINGS_STORE);
+      const current = store.get('autoTelegramSync');
+      current.onsuccess = () => {
+        if (current.result) {
+          resolve(current.result.value !== false);
+          return;
+        }
+        const legacy = store.get('autoServerSync');
+        legacy.onsuccess = () => resolve(legacy.result ? legacy.result.value !== false : true);
+        legacy.onerror = () => reject(legacy.error || new Error('Gagal membaca pengaturan sinkronisasi Server.'));
+      };
+      current.onerror = () => reject(current.error || new Error('Gagal membaca pengaturan sinkronisasi Telegram.'));
     });
-  } catch (_) { return true; }
+  } catch (_) { return false; }
+}
+
+function queuedJobAge(job) {
+  const candidates = [job?.createdAt, job?.queuedAt, job?.orderData?.dibuatPada];
+  for (const value of candidates) {
+    const parsed = typeof value === 'number' ? value : Date.parse(String(value || ''));
+    if (Number.isFinite(parsed) && parsed > 0) return Math.max(0, Date.now() - parsed);
+  }
+  // Job lama tanpa timestamp tidak boleh dianggap transaksi baru dan dikirim diam-diam.
+  return Infinity;
 }
 
 async function processQueue(forceOrderId = null) {
@@ -271,8 +303,20 @@ async function processQueue(forceOrderId = null) {
       if (updated?.walletSyncPending) await ensureBackgroundSync();
       continue;
     }
-    if (job.status === 'queued' && Number(job.nextAttemptAt || 0) <= Date.now() && (autoEnabled || String(job.orderId) === String(forceOrderId || ''))) {
-      await sendOneQueuedJob(job.orderId);
+    if (job.status === 'queued') {
+      const age = queuedJobAge(job);
+      if (age > MAX_QUEUE_AGE_MS) {
+        const expired = await updateJob(job.orderId, current => current.status === 'queued'
+          ? { ...current, status: 'expired', photoBlob: null, nextAttemptAt: 0, lastError: age === Infinity
+            ? 'Waktu pembuatan antrean tidak tercatat. Pengiriman otomatis dihentikan agar transaksi lama tidak tiba-tiba terkirim.'
+            : 'Antrean melewati batas 30 menit dan dihentikan agar transaksi lama tidak terkirim tanpa konfirmasi.' }
+          : current);
+        if (expired) await notifyClients(expired);
+        continue;
+      }
+      if (Number(job.nextAttemptAt || 0) <= Date.now() && (autoEnabled || String(job.orderId) === String(forceOrderId || ''))) {
+        await sendOneQueuedJob(job.orderId);
+      }
     }
   }
 }

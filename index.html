@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | v15.5.0 PIN & Price Access</title>
+  <title>Order Paket Premium - Agen Suatu | v15.5.6 EdgeOne Sync & Debt Gate</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -1964,6 +1964,29 @@
   .pin-lockout-overlay.hidden{display:none}
   .pin-lockout-card{width:min(100%,390px);padding:28px 22px;border-radius:24px;background:#fff;color:#0f172a;text-align:center;box-shadow:0 28px 90px rgba(0,0,0,.35)}
   .pin-lockout-count{margin:14px 0 8px;color:#dc2626;font:900 38px/1.1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+  .debt-restriction-overlay{position:fixed;inset:0;z-index:1000020;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,7,18,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .debt-restriction-overlay.hidden{display:none}
+  .debt-restriction-card{position:relative;overflow:hidden;width:min(100%,430px);padding:24px 20px;border:1px solid rgba(248,113,113,.7);border-radius:24px;background:radial-gradient(circle at 50% -20%,rgba(220,38,38,.32),transparent 48%),linear-gradient(160deg,#160b12,#080c16 72%);color:#f8fafc;text-align:center;box-shadow:0 28px 100px rgba(0,0,0,.68),0 0 38px rgba(220,38,38,.2)}
+  .debt-restriction-card:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(248,113,113,.12) 6px,transparent 7px)}
+  .debt-restriction-card>*{position:relative;z-index:1}
+  .debt-restriction-kicker{font:900 9px/1.4 'Orbitron',sans-serif;letter-spacing:.18em;color:#fca5a5}
+  .debt-restriction-symbol{width:68px;height:68px;display:grid;place-items:center;margin:15px auto;border:2px solid #ef4444;border-radius:20px;background:rgba(127,29,29,.28);color:#fecaca;font:950 38px/1 'Orbitron',sans-serif;box-shadow:0 0 26px rgba(239,68,68,.32),inset 0 0 20px rgba(239,68,68,.14)}
+  .debt-restriction-title{font:950 clamp(19px,5vw,24px)/1.12 'Orbitron',sans-serif;letter-spacing:.025em;color:#fff}
+  .debt-restriction-rule{margin:15px 0;padding:12px;border:1px solid rgba(248,113,113,.4);border-radius:13px;background:rgba(127,29,29,.2);color:#fecaca;font-size:10px;font-weight:900;letter-spacing:.09em}
+  .debt-restriction-copy{font-size:11px;line-height:1.65;font-weight:650;color:#cbd5e1}
+  .debt-restriction-contact{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:15px;border-radius:13px;background:linear-gradient(110deg,#b91c1c,#ef4444);color:#fff;font-size:11px;font-weight:950;letter-spacing:.04em;box-shadow:0 8px 24px rgba(220,38,38,.25)}
+  .debt-restriction-back{min-height:42px;margin-top:8px;padding:8px 14px;border:1px solid rgba(203,213,225,.25);border-radius:12px;background:rgba(15,23,42,.78);color:#e2e8f0;font-size:10px;font-weight:850}
+  .debt-restriction-pulse{animation:debtRestrictionPulse 1.8s ease-in-out infinite}
+  @keyframes debtRestrictionPulse{0%,100%{box-shadow:0 0 18px rgba(239,68,68,.22),inset 0 0 14px rgba(239,68,68,.12)}50%{box-shadow:0 0 34px rgba(239,68,68,.55),inset 0 0 20px rgba(239,68,68,.22)}}
+  .history-send-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:9px;line-height:1.35;font-weight:850;color:#475569}
+  html.dark .history-send-line{color:#cbd5e1}
+  .history-send-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:currentColor;flex:none}
+  .history-send-line[data-state="sending"] .history-send-dot{animation:historySendPulse 1s ease-in-out infinite}
+  .history-send-line[data-state="sent"]{color:#059669}
+  html.dark .history-send-line[data-state="sent"]{color:#6ee7b7}
+  .history-send-line[data-state="failed"],.history-send-line[data-state="uncertain"],.history-send-line[data-state="expired"]{color:#dc2626}
+  html.dark .history-send-line[data-state="failed"],html.dark .history-send-line[data-state="uncertain"],html.dark .history-send-line[data-state="expired"]{color:#fca5a5}
+  @keyframes historySendPulse{50%{opacity:.25;transform:scale(.72)}}
   .pr-box{gap:3px}
   .pr-method-qris{font-size:10px;line-height:1.3;color:#059669;font-weight:850;white-space:nowrap}
   .pr-method-qris s{text-decoration-thickness:1.5px;text-decoration-color:currentColor}
@@ -2133,6 +2156,7 @@
             </button>
           </div>
           <div id="errorNomor" class="inline-error-msg text-red-500 text-[11px] font-bold mt-1 hidden"></div>
+          <p class="mt-1.5 text-[9.5px] leading-relaxed font-semibold text-slate-500 dark:text-slate-400">Pengecekan Catatan Hutang hanya dijalankan bila nomor HP diisi. Nomor tujuan tetap wajib dilengkapi sebelum pesanan dikirim.</p>
         </div>
       </div>
 
@@ -2396,7 +2420,7 @@
         <div class="sum" id="doneSum"></div>
         
         <p class="text-[11.5px] text-slate-600 dark:text-slate-400 mb-4">
-          Pesanan akan segera diproses. Hubungi <a href="https://wa.me/62817320851" target="_blank" class="text-green-600 dark:text-green-400 font-extrabold underline">0817320851</a> jika ada kendala.
+          Pesanan akan segera diproses. Hubungi <a href="https://wa.me/6285182819967" target="_blank" rel="noopener" class="text-green-600 dark:text-green-400 font-extrabold underline">0851-8281-9967</a> jika ada kendala.
         </p>
 
         <!-- Tombol Aksi di Step 6 -->
@@ -2553,7 +2577,7 @@
         <h2>Versi aplikasi</h2>
         <p>Cyberpunk UI • Native Chrome Push</p>
       </div>
-      <span class="cyber-pill">V15.5.0</span>
+      <span class="cyber-pill">V15.5.6</span>
     </div>
     <p class="cyber-footnote">Pengaturan visual hanya mengubah tampilan aplikasi.</p>
   </section>
@@ -2577,6 +2601,19 @@
       <button id="productPinGpsButton" type="button" class="product-pin-action product-pin-gps w-full" onclick="verifyEWalletLocation()">Verifikasi Lokasi DANA (akurasi &lt;10 meter)</button>
     </div>
     <p id="productPinFooter" class="text-[10px] text-center mt-3" style="color:var(--text-muted,#64748b)">Jaga kerahasiaan PIN Anda. Akses terkunci selama 5 menit setelah 3 kali PIN tidak sesuai.</p>
+  </section>
+</div>
+
+<div id="debtRestrictionModal" class="debt-restriction-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="debtRestrictionTitle" aria-live="assertive">
+  <section class="debt-restriction-card">
+    <div class="debt-restriction-kicker">AGEN SUATU • TRANSACTION ACCESS CONTROL</div>
+    <div class="debt-restriction-symbol debt-restriction-pulse" aria-hidden="true">!</div>
+    <h2 id="debtRestrictionTitle" class="debt-restriction-title">AKSES TRANSAKSI DIBATASI</h2>
+    <div class="debt-restriction-rule">PEMBATASAN OTOMATIS • LIMIT HUTANG TERLAMPAUI</div>
+    <p class="debt-restriction-copy">Sistem Catatan Hutang mendeteksi kewajiban pada nomor tujuan yang telah melewati batas transaksi yang diizinkan. Akses pemesanan untuk nomor ini dihentikan sementara.</p>
+    <p class="debt-restriction-copy mt-2">Selesaikan tunggakan melalui admin agar akses dapat dipulihkan. Rincian catatan tetap dikelola di aplikasi Catatan Hutang dan tidak ditampilkan di halaman pemesanan.</p>
+    <a class="debt-restriction-contact" href="https://wa.me/6285182819967?text=Halo%20Admin%2C%20saya%20ingin%20menyelesaikan%20tunggakan%20agar%20akses%20transaksi%20dapat%20dipulihkan." target="_blank" rel="noopener">HUBUNGI ADMIN • 0851-8281-9967</a>
+    <button type="button" class="debt-restriction-back w-full" onclick="closeDebtRestrictionModal()">KEMBALI KE DATA PEMESAN</button>
   </section>
 </div>
 
@@ -2873,7 +2910,7 @@
         if (!config?.ok || !config?.publicKey) {
           throw new Error(config?.error || 'Layanan notifikasi belum siap. Silakan coba lagi.');
         }
-        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
+        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.6-order-telegram-debt', { updateViaCache: 'none' });
         await navigator.serviceWorker.ready;
         return { config, registration };
       })().catch(error => {
@@ -4009,6 +4046,139 @@
     return true;
   }
 
+  let debtAccessCheckBusy = false;
+  let debtRestrictionActive = false;
+  let debtGateWarningShown = false;
+  const DEBT_CHECK_PHONE_PROVIDERS = ['telkomsel','indosat','xl','axis','three','byu','ewallet','sfren'];
+
+  function normalizeDebtCheckPhone(value) {
+    let digits = String(value || '').replace(/[^0-9]/g, '');
+    if (digits.startsWith('62')) digits = `0${digits.slice(2)}`;
+    else if (digits.startsWith('8')) digits = `0${digits}`;
+    return digits;
+  }
+
+  function openDebtRestrictionModal() {
+    debtRestrictionActive = true;
+    closeProductPinModal();
+    const modal = document.getElementById('debtRestrictionModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+  }
+
+  function closeDebtRestrictionModal() {
+    const modal = document.getElementById('debtRestrictionModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    debtRestrictionActive = false;
+    go(2);
+  }
+
+  async function requestCustomerDebtCheck(rawPhone) {
+    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) {
+      return {ok:true, skipped:true, reason:'non-phone-provider'};
+    }
+    const phone = normalizeDebtCheckPhone(rawPhone);
+    if (!phone) return {ok:true, skipped:true, reason:'no-phone'};
+    if (!/^08[0-9]{8,12}$/.test(phone)) {
+      return {ok:false, invalidPhone:true, error:'Format nomor HP tidak valid. Gunakan nomor Indonesia 08xx atau +62xx.'};
+    }
+    try {
+      return await fetchWithTimeout('/api/debt-check', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'accept': 'application/json' },
+        cache: 'no-store',
+        credentials: 'same-origin',
+        body: JSON.stringify({ phone })
+      }, 10000, 1);
+    } catch (error) {
+      // Kebijakan v15.5.5: gangguan database tidak boleh mengunci semua user.
+      // Peringatan tampil, tetapi hasil ini bukan bukti bahwa pelanggan bebas hutang.
+      return {ok:false, configured:true, checked:false, warning:String(error?.message || error).slice(0,180)};
+    }
+  }
+
+  function showDebtGateWarning(response) {
+    if (debtGateWarningShown) return;
+    debtGateWarningShown = true;
+    const detail = response?.configured === false
+      ? 'Debt Gate belum diatur pada Environment Variables EdgeOne.'
+      : 'Database Catatan Hutang belum dapat diverifikasi. Pemeriksaan otomatis sementara tidak aktif.';
+    topupShowToast(`${detail} Transaksi tetap dapat dilanjutkan; admin perlu memeriksa konfigurasi.`, 'info');
+  }
+
+  async function checkCustomerDebtBeforePin(button) {
+    if (debtAccessCheckBusy) return false;
+    const rawPhone = String(getNomorInput()?.value || '').trim();
+    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase()) || !rawPhone) return true;
+
+    debtAccessCheckBusy = true;
+    const originalLabel = button?.textContent || 'LANJUT ›';
+    if (button) {
+      button.disabled = true;
+      button.style.cursor = 'wait';
+      button.style.opacity = '.7';
+      button.textContent = 'MEMERIKSA CATATAN HUTANG…';
+    }
+    try {
+      const response = await requestCustomerDebtCheck(rawPhone);
+      if (response?.invalidPhone) {
+        showInlineError(getNomorInput(), response.error);
+        return false;
+      }
+      if (response?.blocked === true) {
+        openDebtRestrictionModal();
+        return false;
+      }
+      if (response?.checked !== true) showDebtGateWarning(response);
+      return true;
+    } finally {
+      debtAccessCheckBusy = false;
+      if (button && !debtRestrictionActive) {
+        button.disabled = false;
+        button.style.cursor = 'pointer';
+        button.style.opacity = '1';
+        button.textContent = originalLabel;
+      }
+    }
+  }
+
+  async function checkCustomerDebtBeforeOrder(rawPhone, button) {
+    if (debtAccessCheckBusy) return false;
+    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) return true;
+    debtAccessCheckBusy = true;
+    const originalLabel = button?.textContent || '💬 KIRIM KE PROVIDER';
+    if (button) {
+      button.disabled = true;
+      button.style.opacity = '.7';
+      button.textContent = 'MEMERIKSA HUTANG TERBARU…';
+    }
+    try {
+      const response = await requestCustomerDebtCheck(rawPhone);
+      if (response?.invalidPhone) {
+        showInlineError(getNomorInput(), response.error);
+        return false;
+      }
+      if (response?.blocked === true) {
+        openDebtRestrictionModal();
+        return false;
+      }
+      if (response?.checked !== true) showDebtGateWarning(response);
+      return true;
+    } finally {
+      debtAccessCheckBusy = false;
+      if (button && !debtRestrictionActive) {
+        button.disabled = false;
+        button.style.opacity = '1';
+        button.textContent = originalLabel;
+      }
+    }
+  }
+
   async function validasiDanLanjutStep2(evt) {
     const spamCheck = cekSpamLockAktif();
     if (spamCheck.locked) {
@@ -4031,10 +4201,8 @@
     hideInlineError(nomorEl);
 
     if (!namaVal) { showInlineError(namaEl, 'Nama pemesan wajib diisi.'); return; }
-    if (!nomorVal) { showInlineError(nomorEl, 'Nomor HP atau ID tujuan wajib diisi.'); return; }
-
     const kartuProviders = ['telkomsel', 'indosat', 'xl', 'axis', 'three', 'byu', 'ewallet', 'sfren'];
-    if (kartuProviders.includes(curProv)) {
+    if (kartuProviders.includes(curProv) && nomorVal) {
       let cleanNo = nomorVal.replace(/[^0-9+]/g, '');
       if (cleanNo.startsWith('+62')) cleanNo = '0' + cleanNo.slice(3);
       else if (cleanNo.startsWith('62')) cleanNo = '0' + cleanNo.slice(2);
@@ -4065,8 +4233,11 @@
     const btnLanjut = e?.target?.closest('button') || document.getElementById('btnLanjutStep2');
     if (btnLanjut?.disabled) return;
 
-    // Semua provider wajib melewati PIN. E-Wallet memakai kelompok PIN tersendiri.
+    // Cek hutang dijalankan sebelum kolom PIN dibuka. Jika nomor belum diisi,
+    // pemeriksaan dilewati dan validasi nomor tetap dilakukan pada saat kirim order.
     if (renderProductPinLockout()) return;
+    const debtAllowed = await checkCustomerDebtBeforePin(btnLanjut);
+    if (!debtAllowed) return;
     openProductPinModal(curProv === 'ewallet' ? 'ewallet' : 'product');
   }
 
@@ -4312,7 +4483,6 @@
         }
 
         if(!getNamaInput()?.value.trim()){ showInlineError(getNamaInput(), '⚠️ Nama Wajib Diisi Bos!'); go(2); return; }
-        if(!getNomorInput()?.value.trim()){ showInlineError(getNomorInput(), 'Nomor HP atau ID tujuan wajib diisi.'); go(2); return; }
       }
 
       if(n >= 3 && !step3AccessGranted) {
@@ -4929,6 +5099,7 @@
   const AS_ORDER_QUEUE_STORE = 'orders';
   const AS_ORDER_QUEUE_SETTINGS_STORE = 'settings';
   const AS_ORDER_AUTO_SYNC_KEY = 'agenSuatu_autoTelegramSync_v1';
+  const AS_ORDER_QUEUE_MAX_AGE_MS = 30 * 60 * 1000;
   let orderQueueDbPromise = null;
   let orderQueueWorkerRegistration = null;
   let orderQueueWorkerPromise = null;
@@ -4967,7 +5138,7 @@
 
   function orderQueueAutoSyncEnabled() {
     try { return localStorage.getItem(AS_ORDER_AUTO_SYNC_KEY) !== '0'; }
-    catch (_) { return true; }
+    catch (_) { return false; }
   }
 
   async function orderQueuePersistAutoSync(enabled) {
@@ -4975,7 +5146,10 @@
     const db = await orderQueueOpenDB();
     await new Promise((resolve, reject) => {
       const tx = db.transaction(AS_ORDER_QUEUE_SETTINGS_STORE, 'readwrite');
-      tx.objectStore(AS_ORDER_QUEUE_SETTINGS_STORE).put({key:'autoTelegramSync', value:next, updatedAt:new Date().toISOString()});
+      const settings = tx.objectStore(AS_ORDER_QUEUE_SETTINGS_STORE);
+      const updatedAt = new Date().toISOString();
+      settings.put({key:'autoTelegramSync', value:next, updatedAt});
+      settings.put({key:'autoServerSync', value:next, updatedAt});
       tx.oncomplete = () => resolve(true);
       tx.onerror = () => reject(tx.error || new Error('Pengaturan sinkronisasi gagal disimpan.'));
       tx.onabort = () => reject(tx.error || new Error('Penyimpanan pengaturan sinkron dibatalkan.'));
@@ -5085,7 +5259,7 @@
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return null;
     if (!orderQueueWorkerPromise) {
       orderQueueWorkerPromise = (async () => {
-        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.4.4-price-history', { updateViaCache: 'none' });
+        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.6-order-telegram-debt', { updateViaCache: 'none' });
         orderQueueWorkerRegistration = registration;
         if (!agenSwControllerChangeHandlerInstalled && navigator.serviceWorker) {
           agenSwControllerChangeHandlerInstalled = true;
@@ -5100,7 +5274,7 @@
             }
           });
         }
-        // Paksa Chrome memeriksa file worker terbaru; tidak hanya menunggu siklus 24 jam.
+        // Paksa Chrome memeriksa file worker terbaru; tidak hanya menunggu siklus 30 menit.
         try { await registration.update(); } catch(updateError) { console.info('Pemeriksaan update Service Worker tertunda:', updateError?.message || updateError); }
         // Periksa lagi ketika pengguna kembali ke halaman; batasi agar tidak spam request.
         let lastSwUpdateCheck = Date.now();
@@ -5138,7 +5312,8 @@
       sending: ['🚀','Mengirim ke server di latar belakang','Proses pengiriman sedang berjalan. Anda boleh berpindah aplikasi.'],
       sent: ['✅','Pesanan diterima server','Pengiriman berhasil. Pesanan menunggu verifikasi.'],
       failed: ['⚠️','Pengiriman ditolak','Pesan tidak berhasil dikirim. Periksa keterangan sebelum membuat pesanan baru.'],
-      uncertain: ['🔎','Pengiriman belum dipastikan','Jangan kirim ulang dulu. Periksa status transaksi untuk mencegah pesanan ganda.']
+      uncertain: ['🔎','Pengiriman belum dipastikan','Jangan kirim ulang dulu. Periksa status transaksi untuk mencegah pesanan ganda.'],
+      expired: ['⌛','Antrean kedaluwarsa • Tidak dikirim','Antrean terlalu lama dan dihentikan otomatis agar pesanan lama tidak tiba-tiba terkirim. Buat transaksi baru setelah memastikan statusnya.']
     };
     const state = states[job.status] || states.queued;
     if (icon) icon.textContent = state[0];
@@ -5419,6 +5594,13 @@
       // ubah menjadi uncertain (bukan retry otomatis) untuk mencegah pesan ganda.
       for (let i = 0; i < jobs.length; i++) {
         const pendingJob = jobs[i];
+        const createdTime = Date.parse(pendingJob?.createdAt || pendingJob?.queuedAt || pendingJob?.orderData?.dibuatPada || '') || 0;
+        if (pendingJob?.status === 'queued' && (!createdTime || Date.now() - createdTime > AS_ORDER_QUEUE_MAX_AGE_MS)) {
+          const expired = {...pendingJob, status:'expired', photoBlob:null, queueUpdatedAt:new Date().toISOString(), lastError:createdTime ? 'Antrean melewati batas 30 menit dan dihentikan agar transaksi lama tidak terkirim tanpa konfirmasi.' : 'Waktu pembuatan antrean tidak tercatat. Pengiriman otomatis dihentikan agar transaksi lama tidak tiba-tiba terkirim.'};
+          await orderQueueSave(expired);
+          jobs[i] = expired;
+          continue;
+        }
         if (pendingJob?.status === 'sending' && Date.now() - Number(pendingJob.sendingAt || 0) > 120000) {
           const recovered = {...pendingJob, status:'uncertain', photoBlob:null,
             lastError:'Pengiriman terhenti sebelum konfirmasi. Periksa status transaksi sebelum mencoba lagi.'};
@@ -5437,10 +5619,10 @@
         const queueTimestamp = job.queueUpdatedAt || job.sentAt || job.sendingAt || job.queuedAt || job.createdAt || new Date().toISOString();
         item = {...item, sendQueueStatus:job.status || 'queued', sendQueueUpdatedAt:queueTimestamp, telegramMessageId:job.messageId || item.telegramMessageId || null};
         if (job.lastError) item.sendQueueError = String(job.lastError).slice(0,180);
-        if (beforeQueueStatus !== item.sendQueueStatus && ['sending','sent','failed','uncertain'].includes(String(job.status || ''))) {
+        if (beforeQueueStatus !== item.sendQueueStatus && ['sending','sent','failed','uncertain','expired'].includes(String(job.status || ''))) {
           orderNotificationRecord(item, String(job.status), {updatedAt:queueTimestamp, error:job.lastError || ''}, {source:'queue'});
         }
-        if (job.status === 'failed' && item.statusSource !== 'telegram-admin' && !['sukses','gagal'].includes(String(item.status || '').toLowerCase())) {
+        if (['failed','expired'].includes(String(job.status || '')) && item.statusSource !== 'telegram-admin' && !['sukses','gagal'].includes(String(item.status || '').toLowerCase())) {
           item.status = 'gagal';
           item.statusSource = 'telegram-send';
           item.statusDiperbarui = queueTimestamp;
@@ -5453,7 +5635,7 @@
           // Tidak mengubah status final admin jika status gagal berasal dari keputusan admin.
         }
         if (job.walletSyncConflict) item.walletSyncConflict = true;
-        if (beforeQueueStatus !== item.sendQueueStatus || item.sendQueueUpdatedAt !== (history[itemIndex]?.sendQueueUpdatedAt || '') || item.telegramMessageId !== (history[itemIndex]?.telegramMessageId || null) || (job.status === 'failed' && item.statusSource === 'telegram-send')) changed = true;
+        if (beforeQueueStatus !== item.sendQueueStatus || item.sendQueueUpdatedAt !== (history[itemIndex]?.sendQueueUpdatedAt || '') || item.telegramMessageId !== (history[itemIndex]?.telegramMessageId || null) || (['failed','expired'].includes(String(job.status || '')) && item.statusSource === 'telegram-send')) changed = true;
         history[itemIndex] = item;
         if (job.orderId === lastGeneratedOrderId || job.orderId === document.getElementById('doneOrderId')?.innerText) {
           orderQueueRenderStatus(job);
@@ -5476,27 +5658,73 @@
     if ((!force && !orderQueueAutoSyncEnabled()) || orderQueueForegroundBusy || !navigator.onLine) return false;
     orderQueueForegroundBusy = true;
     try {
+      const queuedBeforeClaim = await orderQueueGet(orderId);
+      const createdTime = Date.parse(queuedBeforeClaim?.createdAt || queuedBeforeClaim?.queuedAt || queuedBeforeClaim?.orderData?.dibuatPada || '') || 0;
+      if (queuedBeforeClaim?.status === 'queued' && (!createdTime || Date.now() - createdTime > AS_ORDER_QUEUE_MAX_AGE_MS)) {
+        const expired = {...queuedBeforeClaim, status:'expired', photoBlob:null, lastError:createdTime ? 'Antrean melewati batas 30 menit dan dihentikan agar transaksi lama tidak terkirim tanpa konfirmasi.' : 'Waktu pembuatan antrean tidak tercatat. Pengiriman otomatis dihentikan agar transaksi lama tidak tiba-tiba terkirim.'};
+        await orderQueueSave(expired);
+        await orderQueueReconcile();
+        return false;
+      }
       const job = await orderQueueClaim(orderId);
       if (!job) return false;
+      await orderQueueReconcile();
+
       const form = new FormData();
       Object.entries(job.fields || {}).forEach(([key,value]) => form.append(key, String(value)));
+      if (!(job.photoBlob instanceof Blob)) throw new Error('Foto antrean tidak tersedia.');
       form.append('photo', job.photoBlob, job.photoName || 'order.jpg');
-      const response = await fetchWithTimeout(job.url, {method:'POST', body:form}, 25000, 1);
-      if (!response?.result?.message_id) {
-        job.status = 'uncertain'; job.lastError = 'Server belum memberikan konfirmasi. Periksa status transaksi sebelum mencoba lagi.';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 25000);
+      let response;
+      try {
+        response = await fetch(job.url, {method:'POST', body:form, signal:controller.signal, cache:'no-store'});
+      } finally { clearTimeout(timer); }
+
+      let payload;
+      try { payload = await response.json(); }
+      catch (_) { throw new Error(`Respons server tidak valid (HTTP ${response.status}); hasil perlu diverifikasi.`); }
+
+      if (response.ok && payload?.ok === true && payload?.result?.message_id) {
+        job.status = 'sent';
+        job.messageId = payload.result.message_id;
+        job.sentAt = new Date().toISOString();
+        job.photoBlob = null;
+        job.lastError = '';
+      } else if (response.status === 429 || payload?.error_code === 429) {
+        job.status = 'queued';
+        job.nextAttemptAt = Date.now() + Math.max(1000, Number(payload?.parameters?.retry_after || 5) * 1000);
+        job.lastError = 'Server membatasi laju kirim sementara (429). Akan dicoba kembali.';
+      } else if (response.status === 410 || payload?.status === 'expired') {
+        job.status = 'expired';
+        job.photoBlob = null;
+        job.lastError = String(payload?.error || 'Antrean kedaluwarsa dan tidak dikirim.').slice(0,180);
+      } else if (response.status >= 500 || payload?.ok !== false || response.status === 202 || payload?.pending === true) {
+        job.status = 'uncertain';
+        job.photoBlob = null;
+        job.lastError = String(payload?.message || payload?.error || 'Server belum dapat memastikan apakah Telegram menerima pesan. Periksa ID transaksi sebelum mengulang.').slice(0,180);
       } else {
-        job.status = 'sent'; job.messageId = response.result.message_id; job.sentAt = new Date().toISOString();
+        job.status = 'failed';
+        job.photoBlob = null;
+        job.lastError = String(payload?.error || payload?.description || `Server menolak pengiriman (HTTP ${response.status}).`).slice(0,180);
       }
+
       await orderQueueSave(job);
       await orderQueueReconcile();
+      if (job.status === 'queued') {
+        const registration = await orderQueueRegisterWorker().catch(() => null);
+        if (registration?.sync?.register) await registration.sync.register('agen-suatu-order-sync').catch(() => {});
+      }
       return job.status === 'sent';
     } catch(error) {
       try {
         const job = await orderQueueGet(orderId);
         if (job) {
-          // Kegagalan setelah POST dimulai bersifat ambigu; jangan retry otomatis agar tidak menggandakan order.
+          // Kegagalan setelah POST dimulai bersifat ambigu; jangan retry otomatis.
           job.status = navigator.onLine ? 'uncertain' : 'queued';
           job.lastError = navigator.onLine ? 'Koneksi terputus saat pengiriman. Periksa status transaksi melalui server.' : 'Perangkat sedang offline; menunggu koneksi kembali.';
+          if (job.status === 'uncertain') job.photoBlob = null;
           await orderQueueSave(job);
           await orderQueueReconcile();
         }
@@ -5802,6 +6030,10 @@
     const e = evt || window.event;
     const btnKirim = e?.currentTarget?.closest?.('button') || e?.target?.closest?.('button') || document.querySelector('button[onclick*="sendWA"]');
     if (window.__agenOrderSending || (btnKirim && btnKirim.hasAttribute('disabled'))) return;
+    // Periksa ulang tepat sebelum order dibuat/debit saldo agar perubahan catatan
+    // setelah tahap PIN tidak lolos ke antrean Telegram.
+    const debtAllowedNow = await checkCustomerDebtBeforeOrder(nomorVal, btnKirim);
+    if (!debtAllowedNow) return;
     window.__agenOrderSending = true;
     let orderDataForRecovery = null;
 
@@ -6051,6 +6283,10 @@
       orderId,
       url: telegramApiUrl('sendPhoto'),
       fields: {
+        order_id: orderId,
+        customer_phone: nomorVal,
+        payment_mode: selectedBayar,
+        created_at: newOrderData.dibuatPada,
         caption: orderCaption,
         parse_mode: 'HTML',
         has_spoiler: 'true',
@@ -6488,6 +6724,20 @@
 
   let activeHistoryDetailId = '';
 
+  function orderSendQueueLabel(status) {
+    const labels = {
+      prepared:'MENYIAPKAN PENGIRIMAN', queued:'MENUNGGU JARINGAN / ANTREAN',
+      sending:'SEDANG MENGIRIM KE TELEGRAM', sent:'TERKIRIM • DITERIMA TELEGRAM',
+      failed:'GAGAL DIKIRIM', uncertain:'KONFIRMASI PENGIRIMAN DIPERLUKAN',
+      expired:'ANTREAN KEDALUWARSA • TIDAK DIKIRIM'
+    };
+    return labels[String(status || '').toLowerCase()] || 'STATUS PENGIRIMAN BELUM TERCATAT';
+  }
+
+  function orderSendQueueState(item) {
+    return String(item?.sendQueueStatus || '').toLowerCase() || 'queued';
+  }
+
   function loadRiwayatBox(){
     const box = document.getElementById('riwayatBox');
     try {
@@ -6534,6 +6784,7 @@
             <p class="history-product">${topupEscapeHtml(product)}</p>
             <div class="flex justify-between items-end gap-2 mt-1"><strong class="history-amount">${topupEscapeHtml(amountText)}</strong><span class="history-time">${topupEscapeHtml(when)}</span></div>
             <div class="history-staff-line">Petugas: ${topupEscapeHtml(staff)}</div>
+            <div class="history-send-line" data-state="${topupEscapeHtml(orderSendQueueState(d))}"><span class="history-send-dot" aria-hidden="true"></span><span>Pengiriman: ${topupEscapeHtml(orderSendQueueLabel(orderSendQueueState(d)))}</span></div>
           </div>
           <div class="riwayat-card-actions relative z-[2]">
             <button type="button" class="history-action-btn history-view-btn" onclick="lihatRiwayatDetailById('${id}')">↗ Lihat Detail</button>
@@ -6611,7 +6862,7 @@
       ['Provider', provider], ['Produk', product],
       ['Metode pembayaran', payment], ['Status pembayaran', paymentLabel],
       ['Tanggal bayar', item.tanggalBayar || '-'], ['Jam bayar', item.jamBayar || '-'],
-      ['Petugas', staff], ['Waktu transaksi', created], ...saldoDetailRows, [totalCaption, amountText]
+      ['Petugas', staff], ['Status pengiriman Telegram', orderSendQueueLabel(orderSendQueueState(item))], ['Waktu transaksi', created], ...saldoDetailRows, [totalCaption, amountText]
     ];
     const rowHtml = rows.map(([label, value], index) => `<div class="history-detail-row ${index === rows.length - 1 ? 'is-total' : ''}"><span>${esc(label)}</span><b>${esc(value)}</b></div>`).join('');
     content.innerHTML = `<div class="history-detail-status ${statusClass}"><strong>${esc(statusLabel)}</strong><p>${esc(statusDescription)}</p>${paid ? '<div class="history-detail-stamp" aria-label="Lunas terverifikasi">✓ LUNAS</div>' : ''}</div><div class="history-detail-grid">${rowHtml}</div>`;
@@ -7331,6 +7582,7 @@
       topupApplySavedOrderStatuses(response.statuses);
     }
     if (response.topups && typeof response.topups === 'object') {
+      await topupApplyRemoteTopupSendStatuses(response.topups);
       await topupApplyWebhookTopupDecisions(response.topups);
     }
     orderStatusLastSuccess = Date.now();
@@ -7381,6 +7633,37 @@
         window.setTimeout(() => orderStatusSyncNow(true, queuedTarget), 0);
       }
     }
+  }
+
+  async function topupApplyRemoteTopupSendStatuses(statusMap) {
+    if (!statusMap || typeof statusMap !== 'object') return false;
+    const state = topupReadStoredState();
+    const requests = state.requests.slice();
+    let changed = false;
+    for (let index = 0; index < requests.length; index++) {
+      const request = requests[index];
+      const remote = statusMap[String(request?.id || '')];
+      const remoteStatus = String(remote?.sendStatus || '').toLowerCase();
+      if (!remote || !['queued','sending','sent','failed','uncertain','expired'].includes(remoteStatus)) continue;
+      const remoteAt = Date.parse(remote.sendUpdatedAt || '') || 0;
+      const localAt = Date.parse(request.sendUpdatedAt || '') || 0;
+      if (localAt > remoteAt) continue;
+      if (request.sendStatus === remoteStatus && request.telegramMessageId === remote.telegramMessageId && request.sendError === remote.sendError && localAt === remoteAt) continue;
+      requests[index] = {
+        ...request,
+        sendStatus: remoteStatus,
+        sendUpdatedAt: remote.sendUpdatedAt || request.sendUpdatedAt || new Date().toISOString(),
+        ...(remote.sendError ? {sendError:String(remote.sendError).slice(0,180)} : {sendError:''}),
+        ...(remote.telegramMessageId ? {telegramMessageId:remote.telegramMessageId} : {})
+      };
+      changed = true;
+    }
+    if (changed && topupPersistState(state.balance, requests, state.ledger, state.orderStatuses, state.points)) {
+      await topupLastIDBWrite.catch(() => {});
+      topupUpdateWalletUI();
+      return true;
+    }
+    return false;
   }
 
   async function topupApplyWebhookTopupDecisions(decisions) {
@@ -7911,6 +8194,7 @@
         sending: {title:'Mengirim pesanan',body:`Bukti pesanan ${orderId} sedang dikirim ke server.`,label:'PROSES',icon:'↗',tone:'proses'},
         sent: {title:'Bukti terkirim',body:`Bukti ${orderId} diterima server. Pesanan menunggu verifikasi.`,label:'TERKIRIM',icon:'✓',tone:'terkirim'},
         failed: {title:'Pengiriman gagal',body:String(orderItem.sendQueueError || remoteEntry.error || `Bukti pesanan ${orderId} tidak berhasil dikirim.`),label:'GAGAL KIRIM',icon:'!',tone:'gagal'},
+        expired: {title:'Antrean dihentikan',body:`Antrean ${orderId} kedaluwarsa dan tidak dikirim. Buat transaksi baru setelah memeriksa riwayat.`,label:'KEDALUWARSA',icon:'⌛',tone:'gagal'},
         uncertain: {title:'Perlu verifikasi pengiriman',body:`Status pengiriman ${orderId} belum pasti. Periksa riwayat sebelum mengirim ulang.`,label:'VERIFIKASI',icon:'?',tone:'proses'}
       };
       event = queueEvents[status];
@@ -7947,6 +8231,36 @@
 
   function topupApplySavedOrderStatuses(statusMap) {
     if (!statusMap || typeof statusMap !== 'object') return false;
+    let sendHistoryChanged = false;
+    const localHistory = orderHistoryRead();
+    const nextHistory = localHistory.map(item => {
+      const remote = statusMap[String(item?.orderId || '')];
+      const remoteSendStatus = String(remote?.sendStatus || '').toLowerCase();
+      if (!remote || !['queued','sending','sent','failed','uncertain','expired'].includes(remoteSendStatus)) return item;
+      const remoteAt = Date.parse(remote.sendUpdatedAt || '') || 0;
+      const localAt = Date.parse(item.sendQueueUpdatedAt || '') || 0;
+      if (localAt > remoteAt) return item;
+      let next = {
+        ...item,
+        sendQueueStatus: remoteSendStatus,
+        sendQueueUpdatedAt: remote.sendUpdatedAt || item.sendQueueUpdatedAt || new Date().toISOString(),
+        ...(remote.sendError ? {sendQueueError:String(remote.sendError).slice(0,180)} : {sendQueueError:''}),
+        ...(remote.telegramMessageId ? {telegramMessageId:remote.telegramMessageId} : {})
+      };
+      if (remoteSendStatus === 'expired' && item.statusSource !== 'telegram-admin' && !['sukses','gagal'].includes(String(item.status || '').toLowerCase())) {
+        next.status = 'gagal';
+        next.statusSource = 'telegram-send';
+        next.statusDiperbarui = next.sendQueueUpdatedAt;
+        if (next.bayar === 'saldo' && (!next.saldoRefunded || !next.poinRefunded)) next = {...next, ...topupRefundOrderCharges(next)};
+      }
+      if (next.sendQueueStatus !== item.sendQueueStatus || next.sendQueueUpdatedAt !== item.sendQueueUpdatedAt || next.telegramMessageId !== item.telegramMessageId || next.sendQueueError !== item.sendQueueError || next.status !== item.status || next.saldoRefunded !== item.saldoRefunded || next.poinRefunded !== item.poinRefunded) sendHistoryChanged = true;
+      return next;
+    });
+    if (sendHistoryChanged) {
+      orderHistoryWrite(nextHistory);
+      loadRiwayatBox();
+      if (activeHistoryDetailId) renderHistoryDetailModal(activeHistoryDetailId);
+    }
     for (const [remoteId, remoteEntry] of Object.entries(statusMap)) {
       const remotePaymentStatus = String(remoteEntry?.paymentStatus || '').toLowerCase();
       if (remotePaymentStatus === 'lunas' && remoteEntry?.paymentStatusSource === 'telegram-admin') {
@@ -8111,6 +8425,8 @@
               <div class="flex items-center gap-2 flex-wrap"><strong class="text-[10px]">${topupEscapeHtml(req.id || 'TOPUP')}</strong><span class="wallet-status ${status}">${statusLabel}</span></div>
               <div class="text-[9px] text-slate-400 mt-1">${topupEscapeHtml(req.waktu || 'Waktu tidak tersedia')}</div>
               ${req.buktiNama ? `<div class="text-[9px] text-slate-400 mt-0.5 truncate">📎 ${topupEscapeHtml(req.buktiNama)}</div>` : ''}
+              <div class="text-[9px] mt-1 font-bold ${req.sendStatus === 'sent' ? 'text-emerald-500' : req.sendStatus === 'failed' || req.sendStatus === 'expired' ? 'text-red-500' : req.sendStatus === 'uncertain' ? 'text-amber-500' : 'text-sky-500'}">Pengiriman Telegram: ${topupEscapeHtml(({prepared:'MENYIAPKAN',queued:'MENUNGGU',sending:'SEDANG MENGIRIM',sent:'TERKIRIM',failed:'GAGAL DIKIRIM',uncertain:'PERLU VERIFIKASI',expired:'KEDALUWARSA'})[String(req.sendStatus || 'queued')] || 'MENUNGGU')}</div>
+              ${req.sendError ? `<div class="text-[9px] text-amber-500 mt-0.5">${topupEscapeHtml(String(req.sendError).slice(0,140))}</div>` : ''}
             </div>
             <strong class="shrink-0 text-[12px] font-black ${status === 'sukses' ? 'text-emerald-600 dark:text-emerald-400' : ''}">Rp${topupFormatRupiah(req.nominal)}</strong>
           </div>`;
@@ -8364,7 +8680,7 @@
     const timeText = now.toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
     const proofName = proofInput?.files?.[0]?.name || topupProofFile.name || 'bukti-pembayaran.jpg';
     const requests = topupReadRequests();
-    const request = { id:requestId, nama:TOPUP_MEMBER_NAME, nominal:amount, status:'pending', waktu:`${dateText}, ${timeText}`, buktiNama:proofName, dibuat:now.toISOString() };
+    const request = { id:requestId, nama:TOPUP_MEMBER_NAME, nominal:amount, status:'pending', sendStatus:'sending', sendUpdatedAt:now.toISOString(), waktu:`${dateText}, ${timeText}`, buktiNama:proofName, dibuat:now.toISOString() };
     requests.unshift(request);
     if (!topupWriteRequests(requests)) {
       topupSubmitBusy = false;
@@ -8401,20 +8717,33 @@
     ]};
 
     try {
-      await orderStatusRequest('POST', {action:'registerTopup', requestId, nominal:amount});
+      await orderStatusRequest('POST', {action:'registerTopup', requestId, nominal:amount, createdAt:request.dibuat});
       const form = new FormData();
+      form.append('request_id', requestId);
+      form.append('created_at', request.dibuat);
       form.append('photo', topupProofFile, topupProofFile.name || 'bukti-topup.jpg');
       form.append('caption', caption);
       form.append('parse_mode', 'HTML');
       form.append('reply_markup', JSON.stringify(keyboard));
       const result = await fetchWithTimeout(telegramApiUrl('sendPhoto'), {method:'POST', body:form}, 20000, 1);
-      if (!result?.result?.message_id) throw new Error('Telegram tidak mengonfirmasi ID pesan permintaan top-up.');
-      request.telegramMessageId = result.result.message_id;
-      request.telegramChatId = result.result?.chat?.id || null;
+      if (result?.result?.message_id) {
+        request.sendStatus = 'sent';
+        request.telegramMessageId = result.result.message_id;
+        request.telegramChatId = result.result?.chat?.id || null;
+        request.sendUpdatedAt = new Date().toISOString();
+      } else if (result?.pending === true) {
+        request.sendStatus = String(result.status || 'sending');
+        request.sendUpdatedAt = new Date().toISOString();
+        request.sendError = 'Server sedang memeriksa pengiriman. Jangan kirim ulang permintaan dengan ID yang sama.';
+      } else {
+        request.sendStatus = 'uncertain';
+        request.sendUpdatedAt = new Date().toISOString();
+        request.sendError = 'Server belum mengonfirmasi penerimaan Telegram. Periksa status permintaan sebelum mengulang.';
+      }
       topupWriteRequests(requests);
       try { await topupFlushWrites(); } catch(syncError) { console.warn('Sinkronisasi permintaan top-up:', syncError); }
       topupUpdateWalletUI();
-      topupShowToast('Bukti dan rincian berhasil dikirim. Menunggu verifikasi.');
+      topupShowToast(request.sendStatus === 'sent' ? 'Bukti dan rincian berhasil dikirim. Menunggu verifikasi.' : 'Permintaan tersimpan. Status pengiriman sedang diverifikasi; jangan kirim ulang.', request.sendStatus === 'sent' ? 'success' : 'info');
       window.__agenLastTopupPushId = requestId;
       try { localStorage.setItem('agenSuatu_lastTopupPushId', requestId); } catch (_) {}
       agenPushAutoLink({ requestId }).then(linked => {
@@ -8432,10 +8761,16 @@
     } catch (error) {
       const latest = topupReadRequests();
       const found = latest.find(item => item.id === requestId);
-      if (found) found.status = 'gagal_kirim';
+      // Timeout / putus koneksi setelah POST tidak membuktikan Telegram menolak pesan.
+      // Simpan status uncertain agar tombol/riwayat tidak menyuruh pelanggan mengirim ulang.
+      if (found) {
+        found.sendStatus = 'uncertain';
+        found.sendUpdatedAt = new Date().toISOString();
+        found.sendError = String(error?.message || 'Koneksi terputus sebelum konfirmasi.').slice(0, 180);
+      }
       topupWriteRequests(latest);
       topupUpdateWalletUI();
-      topupShowToast('Pengiriman gagal: ' + (error.message || 'koneksi bermasalah'), 'error');
+      topupShowToast('Status pengiriman belum pasti. Periksa permintaan ini di Telegram admin sebelum mencoba lagi.', 'info');
     } finally {
       topupSubmitBusy = false;
       if (button) { button.disabled = false; button.innerHTML = '<span>🚀 KIRIM BUKTI & PERMINTAAN</span>'; }
