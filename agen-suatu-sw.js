@@ -9,7 +9,7 @@ const DB_NAME = 'AgenSuatuOrderQueueDB';
 const STORE_NAME = 'orders';
 const SETTINGS_STORE = 'settings';
 const SYNC_TAG = 'agen-suatu-order-sync';
-const AGEN_SW_BUILD = '2026-12-03-v15.5.6-edgeone-telegram-debt';
+const AGEN_SW_BUILD = '2026-12-04-v15.5.7-restricted-access-identity';
 const MAX_QUEUE_AGE_MS = 30 * 60 * 1000;
 
 function openQueueDB() {
