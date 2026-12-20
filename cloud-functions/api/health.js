@@ -1,5 +1,6 @@
 import { json, readState, getAdminId, getTelegramBotToken, getTelegramWebhookUrl, getTelegramWebhookSecret, tg } from "./_shared.js";
 import { readPushState } from "./_push.js";
+import { debtGateDiagnostics } from "./_debt-gate.js";
 
 export async function onRequest({ request, env }) {
   if (request.method !== "GET") {
@@ -19,12 +20,9 @@ export async function onRequest({ request, env }) {
     catch (_) { return false; }
   })();
 
-  const debtSupabaseUrl = String(env?.CATAT_HUTANG_SUPABASE_URL || env?.SUPABASE_URL || '').trim();
-  const debtSupabaseKey = String(env?.CATAT_HUTANG_SUPABASE_SECRET_KEY || env?.CATAT_HUTANG_SUPABASE_SERVICE_ROLE_KEY || env?.SUPABASE_SECRET_KEY || env?.SUPABASE_SERVICE_ROLE_KEY || '').trim();
-  const debtAccountCode = String(env?.CATAT_HUTANG_ACCOUNT_CODE || env?.CATATAN_BOOTSTRAP_ACCOUNT_ID || '085182819967').trim();
-  const debtThresholdRaw = Number(env?.CATAT_HUTANG_THRESHOLD ?? 100000);
-  const debtThreshold = Number.isSafeInteger(debtThresholdRaw) && debtThresholdRaw >= 0 ? debtThresholdRaw : 100000;
-  const debtGateConfigured = Boolean(debtSupabaseUrl && debtSupabaseKey && /^\d{8,16}$/.test(debtAccountCode));
+  const debtConfig = debtGateDiagnostics(env);
+  const debtGateConfigured = debtConfig.debtConfigured;
+  const debtThreshold = debtConfig.threshold;
 
   let state = null;
   let telegramWebhookActive = false;
@@ -68,6 +66,10 @@ export async function onRequest({ request, env }) {
       debtGateConfigured,
       debtCheckConfigured: debtGateConfigured,
       debtThreshold,
+      debtNameLookupEnabled: debtGateConfigured,
+      customerBlocklistConfigured: debtConfig.blocklistConfigured,
+      blockedPhoneEntries: debtConfig.blockedPhoneEntries,
+      blockedNameEntries: debtConfig.blockedNameEntries,
       checkedAt: new Date().toISOString()
     });
   } catch (error) {
@@ -91,6 +93,10 @@ export async function onRequest({ request, env }) {
       debtGateConfigured,
       debtCheckConfigured: debtGateConfigured,
       debtThreshold,
+      debtNameLookupEnabled: debtGateConfigured,
+      customerBlocklistConfigured: debtConfig.blocklistConfigured,
+      blockedPhoneEntries: debtConfig.blockedPhoneEntries,
+      blockedNameEntries: debtConfig.blockedNameEntries,
       error: String(error?.message || error).slice(0, 180)
     }, 503);
   }

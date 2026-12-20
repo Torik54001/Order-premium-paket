@@ -6,6 +6,7 @@ import {
   readState,
   writeState
 } from './_shared.js';
+import { checkCustomerAccess, DEBT_CHECK_PHONE_PROVIDERS, normalizeDebtPhone } from './_debt-gate.js';
 
 const ORDER_ID_RE = /^AS[A-Z0-9]{5,40}$/;
 const TOPUP_ID_RE = /^TP[A-Z0-9]{5,40}$/;
@@ -126,6 +127,8 @@ export async function onRequest({ request, env }) {
     // menjadi jalur pemulihan bila request registrasi sebelumnya sempat terputus.
     if (!record && isOrder) {
       const customerPhone = cleanText(form.get('customer_phone'), 24).replace(/[^0-9+]/g, '');
+      const customerName = cleanText(form.get('customer_name'), 120);
+      const customerProvider = cleanText(form.get('customer_provider'), 30).toLowerCase();
       const createdAt = cleanText(form.get('created_at'), 40);
       if (!customerPhone || !createdAt || !Number.isFinite(Date.parse(createdAt))) {
         return respond(json({ ok: false, error: 'Pesanan belum terdaftar dan metadata pemulihan tidak lengkap. Buka ulang transaksi lalu sinkronkan.' }, 409));
@@ -134,6 +137,8 @@ export async function onRequest({ request, env }) {
         status: 'pending',
         paymentMode: cleanText(form.get('payment_mode'), 20).toLowerCase(),
         customerPhone,
+        ...(customerName ? { customerName } : {}),
+        ...(customerProvider ? { customerProvider } : {}),
         createdAt,
         updatedAt: new Date().toISOString()
       };
@@ -181,6 +186,33 @@ export async function onRequest({ request, env }) {
       return respond(json({ ok: false, status: 'expired', error: record.sendError }, 410));
     }
 
+    // Pemeriksaan akses server-side sebelum Telegram menerima order. Ini melindungi
+    // jalur antrean/Service Worker dan request API langsung, bukan hanya tombol UI.
+    if (kind === 'order') {
+      const customerProvider = cleanText(form.get('customer_provider') || record.customerProvider, 30).toLowerCase();
+      const providerUsesPhone = !customerProvider || DEBT_CHECK_PHONE_PROVIDERS.includes(customerProvider);
+      const customerName = cleanText(form.get('customer_name') || record.customerName, 120);
+      const rawCustomerPhone = providerUsesPhone
+        ? cleanText(form.get('customer_phone') || record.customerPhone, 24)
+        : '';
+      const customerPhone = normalizeDebtPhone(rawCustomerPhone);
+      try {
+        const access = await checkCustomerAccess({ env, name: customerName, phone: customerPhone });
+        if (access?.blocked === true) {
+          return respond(json({
+            ok: false,
+            blocked: true,
+            code: 'CUSTOMER_ACCESS_BLOCKED',
+            error: 'Akses transaksi pelanggan ini diblokir oleh kebijakan Agen Suatu.'
+          }, 403));
+        }
+      } catch (accessError) {
+        // Pertahankan kebijakan fail-open untuk gangguan koneksi Supabase; daftar
+        // blokir manual tetap diperiksa terlebih dahulu oleh helper tersebut.
+        console.warn('Pemeriksaan akses pelanggan saat pengiriman:', accessError?.message || accessError);
+      }
+    }
+
     // Simpan klaim pengiriman sebelum memanggil Telegram. Request berulang dengan
     // ID yang sama akan melihat status sending/sent dan tidak membuat pesan baru.
     const now = new Date().toISOString();
@@ -199,7 +231,7 @@ export async function onRequest({ request, env }) {
   }
 
   // Field internal idempotency tidak boleh diteruskan sebagai parameter Telegram Bot API.
-  for (const key of ['order_id', 'request_id', 'customer_phone', 'payment_mode', 'created_at']) form.delete(key);
+  for (const key of ['order_id', 'request_id', 'customer_phone', 'customer_name', 'customer_provider', 'payment_mode', 'created_at']) form.delete(key);
   form.set('chat_id', adminId);
 
   let telegramResponse;

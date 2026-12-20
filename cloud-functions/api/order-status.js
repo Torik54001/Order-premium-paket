@@ -91,7 +91,9 @@ export async function onRequest({ request, env }) {
         updatedAt: new Date().toISOString()
       };
       const paymentMode = String(body.paymentMode || '').trim().toLowerCase();
-      const customerPhone = String(body.customerPhone || '').replace(/\D/g, '').slice(0, 16);
+      const customerPhone = String(body.customerPhone || '').replace(/\D/g, '').slice(0, 18);
+      const customerName = String(body.customerName || '').trim().slice(0, 120);
+      const customerProvider = String(body.customerProvider || '').trim().toLowerCase().slice(0, 30);
       const createdAt = String(body.createdAt || '').trim().slice(0, 40);
 
       const now = new Date().toISOString();
@@ -102,6 +104,8 @@ export async function onRequest({ request, env }) {
         sendUpdatedAt: previous.sendUpdatedAt || now,
         ...(paymentMode ? { paymentMode } : {}),
         ...(customerPhone ? { customerPhone } : {}),
+        ...(customerName ? { customerName } : {}),
+        ...(customerProvider ? { customerProvider } : {}),
         ...(createdAt && !previous.createdAt ? { createdAt } : {})
       };
     } else if (body.action === 'registerTopup' && body.requestId) {
