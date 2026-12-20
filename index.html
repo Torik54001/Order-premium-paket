@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | v15.5.7 EdgeOne Sync & Debt Gate</title>
+  <title>Order Paket Premium - Agen Suatu | v15.5.8 EdgeOne Sync & Customer Access Gate</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -1964,28 +1964,28 @@
   .pin-lockout-overlay.hidden{display:none}
   .pin-lockout-card{width:min(100%,390px);padding:28px 22px;border-radius:24px;background:#fff;color:#0f172a;text-align:center;box-shadow:0 28px 90px rgba(0,0,0,.35)}
   .pin-lockout-count{margin:14px 0 8px;color:#dc2626;font:900 38px/1.1 'Bricolage Grotesque',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-  .debt-restriction-overlay{position:fixed;inset:0;z-index:1000020;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,7,13,.965);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+  .debt-restriction-overlay{position:fixed;inset:0;z-index:1000020;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 16%,rgba(127,29,45,.32),transparent 38%),rgba(3,7,15,.975);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);overscroll-behavior:contain}
   .debt-restriction-overlay.hidden{display:none}
-  .debt-restriction-card{position:relative;isolation:isolate;overflow:hidden;width:min(100%,410px);padding:25px 21px 21px;border:1px solid rgba(248,75,91,.58);border-radius:25px;background:linear-gradient(155deg,#151a24 0%,#0b1019 58%,#080b12 100%);color:#f8fafc;text-align:center;box-shadow:0 30px 100px rgba(0,0,0,.72),0 0 0 1px rgba(255,255,255,.035),0 0 44px rgba(190,24,46,.17)}
+  .debt-restriction-card{position:relative;isolation:isolate;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);width:min(100%,430px);padding:27px 22px 22px;border:1px solid rgba(248,75,91,.48);border-radius:27px;background:linear-gradient(155deg,#171d29 0%,#0d1420 54%,#080d16 100%);color:#f8fafc;text-align:center;box-shadow:0 34px 110px rgba(0,0,0,.76),0 0 0 1px rgba(255,255,255,.035),0 0 55px rgba(190,24,46,.19);animation:debtRestrictionEnter .32s cubic-bezier(.2,.8,.2,1)}
   .debt-restriction-card:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,#fb334b 22%,#ff6572 50%,#fb334b 78%,transparent)}
-  .debt-restriction-card:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;right:-145px;top:-160px;border-radius:50%;background:rgba(190,24,46,.13);filter:blur(8px)}
-  .debt-restriction-kicker{font:850 9px/1.45 'Orbitron',sans-serif;letter-spacing:.17em;color:#fda4af}
-  .debt-restriction-symbol{width:66px;height:66px;display:grid;place-items:center;margin:18px auto 14px;border:1px solid rgba(255,91,110,.85);border-radius:19px;background:linear-gradient(145deg,rgba(127,29,45,.48),rgba(69,10,24,.3));color:#fff;font:950 36px/1 'Orbitron',sans-serif;box-shadow:0 0 0 6px rgba(225,29,72,.075),0 12px 34px rgba(190,24,46,.2),inset 0 1px 0 rgba(255,255,255,.12)}
+  .debt-restriction-card:after{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:-160px;top:-180px;border-radius:50%;background:rgba(190,24,46,.16);filter:blur(12px)}
+  .debt-restriction-kicker{font:850 9px/1.45 'Orbitron',sans-serif;letter-spacing:.14em;color:#fda4af}.debt-restriction-kicker span{padding:0 5px;color:#64748b}
+  .debt-restriction-symbol{width:70px;height:70px;display:grid;place-items:center;margin:18px auto 14px;border:1px solid rgba(255,91,110,.72);border-radius:21px;background:linear-gradient(145deg,rgba(127,29,45,.52),rgba(69,10,24,.34));color:#fff;box-shadow:0 0 0 7px rgba(225,29,72,.065),0 14px 38px rgba(190,24,46,.24),inset 0 1px 0 rgba(255,255,255,.13)}
   .debt-restriction-status{display:inline-flex;align-items:center;gap:7px;margin:0 auto 12px;padding:6px 10px;border:1px solid rgba(251,113,133,.28);border-radius:999px;background:rgba(136,19,55,.2);color:#fda4af;font-size:9px;font-weight:950;letter-spacing:.14em}
   .debt-restriction-status:before{content:"";width:6px;height:6px;border-radius:50%;background:#fb405b;box-shadow:0 0 10px rgba(251,64,91,.9)}
   .debt-restriction-title{font:950 clamp(21px,5.5vw,26px)/1.12 'Orbitron',sans-serif;letter-spacing:.015em;color:#fff}
-  .debt-restriction-rule{margin:14px 0 13px;padding:10px 11px;border:1px solid rgba(248,113,133,.25);border-radius:12px;background:rgba(127,29,45,.15);color:#fecdd3;font-size:9px;font-weight:900;letter-spacing:.12em}
-  .debt-restriction-copy{max-width:330px;margin-left:auto;margin-right:auto;font-size:11px;line-height:1.65;font-weight:650;color:#d1d5db}
-  .debt-restriction-identity{display:grid;grid-template-columns:1fr;gap:8px;margin-top:16px;padding:12px 13px;border:1px solid rgba(148,163,184,.17);border-radius:14px;background:rgba(255,255,255,.035);text-align:left}
+  .debt-restriction-rule{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 13px;padding:11px;border:1px solid rgba(248,113,133,.25);border-radius:12px;background:linear-gradient(90deg,rgba(127,29,45,.13),rgba(127,29,45,.24),rgba(127,29,45,.13));color:#fecdd3;font-size:9px;font-weight:900;letter-spacing:.1em}.debt-restriction-rule-dot{width:7px;height:7px;border-radius:50%;background:#fb405b;box-shadow:0 0 12px rgba(251,64,91,.85)}
+  .debt-restriction-copy{max-width:345px;margin-left:auto;margin-right:auto;font-size:11.5px;line-height:1.75;font-weight:650;color:#d6dce6}
+  .debt-restriction-identity{display:grid;grid-template-columns:1fr;gap:10px;margin-top:17px;padding:14px 14px;border:1px solid rgba(148,163,184,.19);border-radius:15px;background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));text-align:left}
   .debt-restriction-identity-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .debt-restriction-identity-label{flex:0 0 88px;color:#8491a4;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase}
   .debt-restriction-identity-value{min-width:0;color:#f8fafc;font-size:11px;font-weight:850;text-align:right;overflow-wrap:anywhere}
-  .debt-restriction-contact{display:flex;align-items:center;justify-content:center;min-height:49px;margin-top:16px;padding:10px 13px;border:1px solid rgba(255,255,255,.13);border-radius:13px;background:linear-gradient(105deg,#a91632,#e12b47 58%,#b91c3b);color:#fff;font-size:10px;font-weight:950;letter-spacing:.075em;box-shadow:0 10px 28px rgba(190,24,46,.28),inset 0 1px 0 rgba(255,255,255,.16);transition:filter .15s ease,transform .15s ease}
-  .debt-restriction-contact:active{transform:scale(.985);filter:brightness(.92)}
+  .debt-restriction-contact{display:flex;align-items:center;justify-content:center;gap:9px;min-height:51px;margin-top:17px;padding:11px 14px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(105deg,#991b32,#e12b47 58%,#b91c3b);color:#fff;font-size:9.5px;font-weight:950;letter-spacing:.07em;box-shadow:0 12px 30px rgba(190,24,46,.3),inset 0 1px 0 rgba(255,255,255,.18);transition:filter .15s ease,transform .15s ease,box-shadow .15s ease;text-decoration:none}
+  .debt-restriction-contact:active{transform:scale(.985);filter:brightness(.92)}.debt-restriction-contact:focus-visible{outline:3px solid rgba(253,164,175,.8);outline-offset:3px}
   .debt-restriction-foot{margin-top:11px;color:#7f8a9b;font-size:9px;line-height:1.5}
   .debt-restriction-pulse{animation:debtRestrictionPulse 2.2s ease-in-out infinite}
   @media(max-width:380px){.debt-restriction-card{padding:22px 16px 18px}.debt-restriction-identity-label{flex-basis:78px}}
-  @keyframes debtRestrictionPulse{0%,100%{box-shadow:0 0 18px rgba(239,68,68,.22),inset 0 0 14px rgba(239,68,68,.12)}50%{box-shadow:0 0 34px rgba(239,68,68,.55),inset 0 0 20px rgba(239,68,68,.22)}}
+  @keyframes debtRestrictionPulse{0%,100%{box-shadow:0 0 18px rgba(239,68,68,.22),inset 0 0 14px rgba(239,68,68,.12)}50%{box-shadow:0 0 34px rgba(239,68,68,.45),inset 0 0 20px rgba(239,68,68,.2)}}@keyframes debtRestrictionEnter{from{opacity:0;transform:translateY(14px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
   .history-send-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:9px;line-height:1.35;font-weight:850;color:#475569}
   html.dark .history-send-line{color:#cbd5e1}
   .history-send-dot{width:6px;height:6px;display:inline-block;border-radius:50%;background:currentColor;flex:none}
@@ -2001,7 +2001,7 @@
   .pr-product-name{display:block;font-size:13px;line-height:1.25;font-weight:850;color:var(--text-main);overflow-wrap:anywhere}
   .pr-product-days{display:block;margin-top:4px;font-size:10px;line-height:1.2;font-weight:750;color:var(--text-muted)}
   @keyframes productPinEnter{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
-  @media(prefers-reduced-motion:reduce){.product-pin-sheet{animation:none}}
+  @media(prefers-reduced-motion:reduce){.product-pin-sheet,.debt-restriction-card,.debt-restriction-pulse{animation:none}}
 </style>
 
 </head>
@@ -2164,7 +2164,7 @@
             </button>
           </div>
           <div id="errorNomor" class="inline-error-msg text-red-500 text-[11px] font-bold mt-1 hidden"></div>
-          <p class="mt-1.5 text-[9.5px] leading-relaxed font-semibold text-slate-500 dark:text-slate-400">Pengecekan Catatan Hutang hanya dijalankan bila nomor HP diisi. Nomor tujuan tetap wajib dilengkapi sebelum pesanan dikirim.</p>
+          <p class="mt-1.5 text-[9.5px] leading-relaxed font-semibold text-slate-500 dark:text-slate-400">Nama diperiksa ke Catatan Hutang; nomor HP juga dicocokkan untuk provider seluler. Nomor / ID tujuan tetap wajib dilengkapi sebelum pesanan dikirim.</p>
         </div>
       </div>
 
@@ -2585,7 +2585,7 @@
         <h2>Versi aplikasi</h2>
         <p>Cyberpunk UI • Native Chrome Push</p>
       </div>
-      <span class="cyber-pill">V15.5.7</span>
+      <span class="cyber-pill">V15.5.8</span>
     </div>
     <p class="cyber-footnote">Pengaturan visual hanya mengubah tampilan aplikasi.</p>
   </section>
@@ -2612,20 +2612,22 @@
   </section>
 </div>
 
-<div id="debtRestrictionModal" class="debt-restriction-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="debtRestrictionTitle" aria-live="assertive">
+<div id="debtRestrictionModal" class="debt-restriction-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="debtRestrictionTitle" aria-describedby="debtRestrictionCopy" aria-live="assertive" aria-hidden="true">
   <section class="debt-restriction-card">
-    <div class="debt-restriction-kicker">AGEN SUATU • SECURITY CONTROL</div>
-    <div class="debt-restriction-symbol debt-restriction-pulse" aria-hidden="true">!</div>
-    <div class="debt-restriction-status">ACCESS BLOCKED</div>
-    <h2 id="debtRestrictionTitle" class="debt-restriction-title">AKSES DIBLOKIR</h2>
-    <div class="debt-restriction-rule">PEMESANAN DIHENTIKAN OTOMATIS</div>
-    <p class="debt-restriction-copy">Identitas ini melewati batas kewajiban yang diizinkan. Seluruh transaksi untuk nomor tersebut dihentikan sampai admin memulihkan akses.</p>
-    <div class="debt-restriction-identity" aria-label="Identitas pada formulir pemesanan">
-      <div class="debt-restriction-identity-row"><span class="debt-restriction-identity-label">Nama</span><strong id="debtRestrictionCustomerName" class="debt-restriction-identity-value">—</strong></div>
-      <div class="debt-restriction-identity-row"><span class="debt-restriction-identity-label">Nomor tujuan</span><strong id="debtRestrictionCustomerPhone" class="debt-restriction-identity-value">—</strong></div>
+    <div class="debt-restriction-kicker">AGEN SUATU <span aria-hidden="true">/</span> CUSTOMER ACCESS CONTROL</div>
+    <div class="debt-restriction-symbol debt-restriction-pulse" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="34" height="34" fill="none" aria-hidden="true"><path d="M24 5.5 39 11v11.7c0 9.4-6.1 16.3-15 20-8.9-3.7-15-10.6-15-20V11L24 5.5Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 15v11m0 6.5h.02" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></svg>
     </div>
-    <a id="debtRestrictionContact" class="debt-restriction-contact" href="https://wa.me/6285182819967" target="_blank" rel="noopener noreferrer">HUBUNGI ADMIN • 0851-8281-9967</a>
-    <p class="debt-restriction-foot">Jangan ulangi pemesanan sebelum status akses dikonfirmasi admin.</p>
+    <div class="debt-restriction-status">STATUS AKSES • DIBLOKIR</div>
+    <h2 id="debtRestrictionTitle" class="debt-restriction-title">AKSES TRANSAKSI DIBLOKIR</h2>
+    <div class="debt-restriction-rule"><span class="debt-restriction-rule-dot"></span> SELURUH TRANSAKSI DINONAKTIFKAN</div>
+    <p id="debtRestrictionCopy" class="debt-restriction-copy">Anda telah diblokir dan tidak dapat melakukan transaksi di Agen Suatu lagi. Hubungi admin untuk peninjauan dan pemulihan akses.</p>
+    <div class="debt-restriction-identity" aria-label="Identitas yang diperiksa">
+      <div class="debt-restriction-identity-row"><span class="debt-restriction-identity-label">Nama pelanggan</span><strong id="debtRestrictionCustomerName" class="debt-restriction-identity-value">—</strong></div>
+      <div class="debt-restriction-identity-row"><span class="debt-restriction-identity-label">Nomor / ID</span><strong id="debtRestrictionCustomerPhone" class="debt-restriction-identity-value">—</strong></div>
+    </div>
+    <a id="debtRestrictionContact" class="debt-restriction-contact" href="https://wa.me/6285182819967" target="_blank" rel="noopener noreferrer">AJUKAN PENINJAUAN VIA WHATSAPP <span aria-hidden="true">↗</span></a>
+    <p class="debt-restriction-foot">Akses hanya dapat dipulihkan setelah pemeriksaan admin Agen Suatu.</p>
   </section>
 </div>
 
@@ -2922,7 +2924,7 @@
         if (!config?.ok || !config?.publicKey) {
           throw new Error(config?.error || 'Layanan notifikasi belum siap. Silakan coba lagi.');
         }
-        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.7-restricted-access-identity', { updateViaCache: 'none' });
+        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.8-customer-access-gate', { updateViaCache: 'none' });
         await navigator.serviceWorker.ready;
         return { config, registration };
       })().catch(error => {
@@ -4070,7 +4072,7 @@
     return digits;
   }
 
-  function openDebtRestrictionModal(rawPhone) {
+  function openDebtRestrictionModal(rawPhone, response = {}) {
     debtRestrictionActive = true;
     closeProductPinModal();
     const customerName = String(document.getElementById('nama')?.value || '').trim();
@@ -4078,13 +4080,21 @@
     const nameTarget = document.getElementById('debtRestrictionCustomerName');
     const phoneTarget = document.getElementById('debtRestrictionCustomerPhone');
     const contactTarget = document.getElementById('debtRestrictionContact');
+    const copyTarget = document.getElementById('debtRestrictionCopy');
     if (nameTarget) nameTarget.textContent = customerName || 'Tidak diisi';
     if (phoneTarget) phoneTarget.textContent = customerPhone || 'Tidak diisi';
+    if (copyTarget) {
+      copyTarget.textContent = response?.blockReason === 'customer-blocklist'
+        ? 'Nama atau nomor yang Anda gunakan terdaftar dalam daftar pembatasan Agen Suatu. Anda tidak dapat melakukan transaksi lagi sampai admin meninjau dan memulihkan akses.'
+        : 'Nama atau nomor yang Anda gunakan cocok dengan catatan hutang yang masih melewati batas kebijakan. Anda tidak dapat melakukan transaksi di Agen Suatu sampai admin menyelesaikan peninjauan.';
+    }
     if (contactTarget) {
+      const reason = response?.blockReason === 'customer-blocklist' ? 'Daftar blokir pelanggan' : 'Pemeriksaan Catatan Hutang';
       const message = [
-        'Halo Admin Agen Suatu, saya meminta pemeriksaan dan pemulihan akses transaksi.',
+        'Halo Admin Agen Suatu, saya mengajukan peninjauan status pemblokiran akses transaksi.',
         `Nama: ${customerName || '-'}`,
-        `Nomor tujuan: ${customerPhone || '-'}`
+        `Nomor / ID tujuan: ${customerPhone || '-'}`,
+        `Keterangan: ${reason}`
       ].join('\n');
       contactTarget.href = `https://wa.me/6285182819967?text=${encodeURIComponent(message)}`;
     }
@@ -4092,6 +4102,7 @@
     if (modal) {
       modal.classList.remove('hidden');
       modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
     }
   }
 
@@ -4102,29 +4113,30 @@
       modal.setAttribute('aria-hidden', 'true');
     }
     debtRestrictionActive = false;
+    document.body.style.overflow = '';
     go(2);
   }
 
   async function requestCustomerDebtCheck(rawPhone) {
-    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) {
-      return {ok:true, skipped:true, reason:'non-phone-provider'};
-    }
-    const phone = normalizeDebtCheckPhone(rawPhone);
-    if (!phone) return {ok:true, skipped:true, reason:'no-phone'};
-    if (!/^08[0-9]{8,12}$/.test(phone)) {
+    const providerUsesPhone = DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase());
+    const customerName = String(getNamaInput()?.value || '').trim().slice(0, 120);
+    const rawInput = String(rawPhone || getNomorInput()?.value || '').trim();
+    const phone = providerUsesPhone ? normalizeDebtCheckPhone(rawInput) : '';
+    if (providerUsesPhone && rawInput && !/^08[0-9]{8,12}$/.test(phone)) {
       return {ok:false, invalidPhone:true, error:'Format nomor HP tidak valid. Gunakan nomor Indonesia 08xx atau +62xx.'};
     }
+    if (!customerName && !phone) return {ok:true, skipped:true, reason:'no-identity'};
     try {
       return await fetchWithTimeout('/api/debt-check', {
         method: 'POST',
         headers: { 'content-type': 'application/json', 'accept': 'application/json' },
         cache: 'no-store',
         credentials: 'same-origin',
-        body: JSON.stringify({ phone })
+        body: JSON.stringify({ name: customerName, phone })
       }, 10000, 1);
     } catch (error) {
-      // Kebijakan v15.5.5: gangguan database tidak boleh mengunci semua user.
-      // Peringatan tampil, tetapi hasil ini bukan bukti bahwa pelanggan bebas hutang.
+      // Gangguan Catatan Hutang tidak boleh memblokir semua pengguna. Server tetap
+      // memeriksa daftar Blokir_Pelanggan/nama_blokir sebelum mengirim order.
       return {ok:false, configured:true, checked:false, warning:String(error?.message || error).slice(0,180)};
     }
   }
@@ -4133,15 +4145,17 @@
     if (debtGateWarningShown) return;
     debtGateWarningShown = true;
     const detail = response?.configured === false
-      ? 'Debt Gate belum diatur pada Environment Variables EdgeOne.'
-      : 'Database Catatan Hutang belum dapat diverifikasi. Pemeriksaan otomatis sementara tidak aktif.';
-    topupShowToast(`${detail} Transaksi tetap dapat dilanjutkan; admin perlu memeriksa konfigurasi.`, 'info');
+      ? 'Koneksi Catatan Hutang belum diatur pada Environment Variables EdgeOne.'
+      : 'Catatan Hutang belum dapat diverifikasi. Daftar blokir manual tetap diperiksa oleh server.';
+    topupShowToast(`${detail} Admin perlu memeriksa konfigurasi.`, 'info');
   }
 
   async function checkCustomerDebtBeforePin(button) {
     if (debtAccessCheckBusy) return false;
     const rawPhone = String(getNomorInput()?.value || '').trim();
-    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase()) || !rawPhone) return true;
+    const customerName = String(getNamaInput()?.value || '').trim();
+    const providerUsesPhone = DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase());
+    if (!customerName && !(providerUsesPhone && rawPhone)) return true;
 
     debtAccessCheckBusy = true;
     const originalLabel = button?.textContent || 'LANJUT ›';
@@ -4149,7 +4163,7 @@
       button.disabled = true;
       button.style.cursor = 'wait';
       button.style.opacity = '.7';
-      button.textContent = 'MEMERIKSA CATATAN HUTANG…';
+      button.textContent = 'MEMERIKSA AKSES PELANGGAN…';
     }
     try {
       const response = await requestCustomerDebtCheck(rawPhone);
@@ -4158,10 +4172,10 @@
         return false;
       }
       if (response?.blocked === true) {
-        openDebtRestrictionModal(rawPhone);
+        openDebtRestrictionModal(rawPhone, response);
         return false;
       }
-      if (response?.checked !== true) showDebtGateWarning(response);
+      if (response?.checked !== true && response?.skipped !== true) showDebtGateWarning(response);
       return true;
     } finally {
       debtAccessCheckBusy = false;
@@ -4176,13 +4190,15 @@
 
   async function checkCustomerDebtBeforeOrder(rawPhone, button) {
     if (debtAccessCheckBusy) return false;
-    if (!DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase())) return true;
+    const customerName = String(getNamaInput()?.value || '').trim();
+    const providerUsesPhone = DEBT_CHECK_PHONE_PROVIDERS.includes(String(curProv || '').toLowerCase());
+    if (!customerName && !(providerUsesPhone && String(rawPhone || '').trim())) return true;
     debtAccessCheckBusy = true;
     const originalLabel = button?.textContent || '💬 KIRIM KE PROVIDER';
     if (button) {
       button.disabled = true;
       button.style.opacity = '.7';
-      button.textContent = 'MEMERIKSA HUTANG TERBARU…';
+      button.textContent = 'MEMERIKSA AKSES TERAKHIR…';
     }
     try {
       const response = await requestCustomerDebtCheck(rawPhone);
@@ -4191,10 +4207,10 @@
         return false;
       }
       if (response?.blocked === true) {
-        openDebtRestrictionModal(rawPhone);
+        openDebtRestrictionModal(rawPhone, response);
         return false;
       }
-      if (response?.checked !== true) showDebtGateWarning(response);
+      if (response?.checked !== true && response?.skipped !== true) showDebtGateWarning(response);
       return true;
     } finally {
       debtAccessCheckBusy = false;
@@ -5286,7 +5302,7 @@
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return null;
     if (!orderQueueWorkerPromise) {
       orderQueueWorkerPromise = (async () => {
-        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.7-restricted-access-identity', { updateViaCache: 'none' });
+        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.8-customer-access-gate', { updateViaCache: 'none' });
         orderQueueWorkerRegistration = registration;
         if (!agenSwControllerChangeHandlerInstalled && navigator.serviceWorker) {
           agenSwControllerChangeHandlerInstalled = true;
@@ -5580,6 +5596,8 @@
         action:'registerOrder', orderId:id,
         paymentMode:String(data.bayar || data.paymentMode || ''),
         customerPhone:String(data.nomor || data.customerPhone || ''),
+        customerName:String(data.nama || data.customerName || ''),
+        customerProvider:String(data.curProv || data.customerProvider || ''),
         createdAt:String(data.dibuatPada || data.createdAt || '')
       });
       return result?.ok === true;
@@ -6312,6 +6330,8 @@
       fields: {
         order_id: orderId,
         customer_phone: nomorVal,
+        customer_name: namaVal,
+        customer_provider: curProv,
         payment_mode: selectedBayar,
         created_at: newOrderData.dibuatPada,
         caption: orderCaption,
