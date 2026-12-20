@@ -74,43 +74,38 @@ var PRODUCTS = {
   axis: {
     pulsa: genPulsa(),
     harian_3: [
-      { name: "10GB 1 Hari", gb: "8GB", hari: "1 Hari", harga: 9000, label: "Rp9.000", tag: "Terjangkau" },
-      { name: "Aigo Mini 7,5 GB 2 Hari", gb: "7,5GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
-      { name: "Mini Axis 8GB + Bonus Aigo 2 Hari", gb: "9GB", hari: "2 Hari", harga: 13000, label: "Rp13.000" },
+      { name: "10GB 1 Hari", gb: "8GB", hari: "1 Hari", harga: 10000, label: "Rp10.000", tag: "Terjangkau" },
+      { name: "Aigo Mini 7 GB 2 Hari", gb: "7GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
+      { name: "Mini Axis 10gb 2 Hari", gb: "10GB", hari: "2 Hari", harga: 13000, label: "Rp13.000" },
 
-
-      { name: "Aigo Mini 6,5GB 3 Hari", gb: "6,5GB", hari: "3 Hari", harga: 15000, label: "Rp15.000", tag: "Hemat" },
-      { name: "Paket Harian 7GB+ Lokal 3 Hari", gb: "8GB", hari: "3 Hari", harga: 16000, label: "Rp16.000",},
+      { name: "Aigo Mini 5GB 3 Hari", gb: "5GB", hari: "3 Hari", harga: 14000, label: "Rp14.000", tag: "Hemat" },
+      { name: "Paket Harian 7GB+ Lokal 3 Hari", gb: "8GB", hari: "3 Hari", harga: 15000, label: "Rp15.000",},
       { name: "10GB 3 Hari", gb: "10GB", hari: "3 Hari", harga: 17000, label: "Rp17.000", tag: "Naik Harga" },
       { name: "12,5GB 3 Hari", gb: "13GB", hari: "3 Hari", harga: 20000, label: "Rp20.000", tag: "Naik Harga" },
-      { name: "Paket Harian 13GB+ Lokal 3 Hari Hari", gb: "15GB", hari: "3 hari", harga: 21000, label: "Rp21.000", tag: "Naik harga"},
+      { name: "Paket Harian 13GB+ Lokal 3 Hari Hari", gb: "15GB", hari: "3 hari", harga: 22000, label: "Rp22.000", tag: "Naik harga"},
       { name: "Mini Axis Aigo Unlimited 24 Jam 1 Hari", gb: "UNLIMITED", hari: "24 JAM", harga: 27000, label: "Rp27.000", tag: "SEPUASNYA"}
     ],
-    mini_5: [
+ mini_5: [
       { name: "2GB 5 Hari (promo)", gb: "2GB", hari: "5 Hari", harga: 10000, label: "Rp10.000", tag: "Promo" },
-      { name: "Aigo Mini 6GB 5 Hari", gb: "6GB", hari: "5 Hari", harga: 17000, label: "Rp17.000", tag: "Terlaris" },
-      { name: "Paket Harian 5,5GB+ Lokal 5 Hari", gb: "7GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
+      { name: "Aigo Mini 7GB 5 Hari", gb: "7GB", hari: "5 Hari", harga: 17000, label: "Rp17.000", tag: "Terlaris" },
+      { name: "Aigo mini 10Gb 5 Hari", gb: "10GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
 
-      { name: "Aigo Mini 9GB 5 Hari Hari", gb: "9GB", hari: "5 Hari", harga: 18000, label: "Rp18.000", tag: "Nomer Tertentu" },
-      { name: "Aigo Mini 9GB 5 Hari Hari", gb: "9GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
-      { name: "Paket Harian 10GB+ Lokal 5 Hari", gb: "10GB", hari: "5 Hari", harga: 25000, label: "Rp25.000", tag: "Gangguan" },
-      { name: "Mini Axis 16GB + Bonus Aigo 5 Hari", gb: "17GB", hari: "5 Hari", harga: 27000, label: "Rp27.000" },
-      { name: "Paket Harian 17GB+ Lokal 5 Hari", gb: "24GB", hari: "5 Hari", harga: 30000, label: "Rp30.000" },
+      
+      { name: "Aigo Mini 15gb 5 Hari", gb: "15GB", hari: "5 Hari", harga: 25000, label: "Rp25.000" },
+      { name: "Mini Axis 25Gb 5 Hari", gb: "25GB", hari: "5 Hari", harga: 30000, label: "Rp30.000" },
       { name: "Aigo Mini 45GB 5 Hari", gb: "45GB", hari: "5 Hari", harga: 37000, label: "Rp37.000" }
     ],
     mini_7: [
-      { name: "Mini Axis 4GB + Bonus Aigo 7 Hari", gb: "5,5GB", hari: "7 Hari", harga: 20000, label: "Rp21.000" },
-      { name: "Mini Axis 6GB + Bonus Aigo 7 Hari", gb: "8GB", hari: "7 Hari", harga: 23000, label: "Rp23.000" },
-    
+      { name: "Mini Axis 7,5gb 7 Hari", gb: "7,5GB", hari: "7 Hari", harga: 23000, label: "Rp23.000" },
+      { name: "Aigo Mini 14GB 3 Hari", gb: "14GB", hari: "3 Hari", harga: 25000, label: "Rp25.000", tag: "Hemat" },
       { name: "Mini Aigo 16GB 7 Hari", gb: "16GB", hari: "7 Hari", harga: 30000, label: "Rp30.000", tag: "Terlaris" },
       { name: "Axis Bronet 23GB 7 Hari", gb: "20+3GB", hari: "7 Hari", harga: 37000, label: "Rp37.000", tag: "Paling Laris" },
       { name: "Axis Bronet 33 GB 7 Hari", gb: "33GB", hari: "7 Hari", harga: 40000, label: "Rp40.000", tag: "Super Hemat" }
     ],
     mini_14: [
-      { name: "Mini Axis 5GB + Bonus Aigo 14 Hari", gb: "6GB", hari: "14 Hari", harga: 25000, label: "Rp25.000" },
-      { name: "Mini Aigo 15GB 14 Hari", gb: "13GB", hari: "14 Hari", harga: 37000, label: "Rp40.000" },
-      { name: "Mini Axis 15GB + Bonus Aigo 14 Hari", gb: "17GB", hari: "14 Hari", harga: 45000, label: "Rp45.000" },
-      { name: "Mini Axis 29GB 14 Hari", gb: "29GB", hari: "14 Hari", harga: 50000, label: "Rp50.000" }
+      { name: "Mini Axis 7GB 14 Hari", gb: "7GB", hari: "14 Hari", harga: 25000, label: "Rp25.000" },
+      { name: "Mini Aigo 15GB 14 Hari", gb: "13GB", hari: "14 Hari", harga: 40000, label: "Rp40.000" },
+      { name: "Mini Axis 28GB 14 Hari", gb: "28GB", hari: "14 Hari", harga: 50000, label: "Rp50.000" }
     ],
     bulanan: [
       { name: "Bronet 2GB All 24 Jam 60 Hari", gb: "2GB", hari: "60 Hari", harga: 30000, label: "Rp30.000" },
@@ -132,24 +127,23 @@ var PRODUCTS = {
     masa_Aktip: [{ name: "Sebelah kategori pulsa nasional yang harganya 5/6k", gb: "30H", hari: "Masa Aktif", harga: 10000, label: "Rp10.000" }],
     harian_1_14: [
       { name: "Flex Mini 8GB 1 Hari", gb: "8GB", hari: "1 Hari", harga: 10000, label: "Rp10.000" },
-      { name: "Flex Mini 15GB 1 Hari", gb: "15GB", hari: "1 Hari", harga: 12000, label: "Rp12.000" },
-      { name: "Flex Mini 6GB 2 Hari", gb: "6GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
-      { name: "Flex Mini 4GB 3 Hari", gb: "4GB", hari: "3 Hari", harga: 14000, label: "Rp14.000" },
-      { name: "Flex Mini 4GB 5 Hari", gb: "4GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
-      { name: "Flex Mini 6GB - 8GB 3 Hari", gb: "6GB", hari: "3 Hari", harga: 16000, label: "Rp16.000" },
-      { name: "Flex Mini 4GB - 5GB 7 Hari", gb: "4GB", hari: "7 Hari", harga: 18000, label: "Rp18.000" },
-      { name: "Flex Mini 6GB - 8GB 7 Hari", gb: "6GB", hari: "7 Hari", harga: 20000, label: "Rp20.000" },
+      { name: "Flex Mini 15GB 1 Hari", gb: "15GB", hari: "1 Hari", harga: 13000, label: "Rp13.000" },
+      { name: "Flex Mini 7GB 2 Hari", gb: "7GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
+      { name: "Flex Mini 7GB 3 Hari", gb: "7GB", hari: "3 Hari", harga: 15000, label: "Rp15.000" },
+      { name: "Flex Mini 7GB 5 Hari", gb: "7GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
+      { name: "Flex Mini 4GB - 5GB 7 Hari", gb: "4,5GB", hari: "7 Hari", harga: 18000, label: "Rp18.000" },
+      { name: "Flex Mini 7,5GB 7 Hari", gb: "7,5GB", hari: "7 Hari", harga: 20000, label: "Rp20.000" },
       { name: "Flex Mini 5GB 14 Hari", gb: "5GB", hari: "14 Hari", harga: 20000, label: "Rp20.000" },
-      { name: "Flex Mini 8GB 5 Hari", gb: "8GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
+      { name: "Flex Mini 10GB 5 Hari", gb: "10GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
       { name: "Flex Mini 7GB 10 Hari", gb: "7GB", hari: "10 Hari", harga: 23000, label: "Rp23.000" },
-      { name: "Flex Mini 6,5GB 14 Hari", gb: "6,5GB", hari: "14 Hari", harga: 26000, label: "Rp26.000" },
-      { name: "Flex Mini 10GB - 14GB 7 Hari", gb: "14GB", hari: "7 Hari", harga: 26000, label: "Rp26.000" },
+      { name: "Flex Mini 7GB 14 Hari", gb: "7GB", hari: "14 Hari", harga: 30000, label: "Rp30.000" },
+      { name: "Flex Mini 15GB 7 Hari", gb: "15GB", hari: "7 Hari", harga: 26000, label: "Rp26.000" },
       { name: "Flex Mini 9GB 14 Hari", gb: "9GB", hari: "14 Hari", harga: 30000, label: "Rp30.000" },
       { name: "Flex Mini 11GB 10 Hari", gb: "11GB", hari: "10 Hari", harga: 30000, label: "Rp30.000" },
-      { name: "Flex Mini 15GB - 20GB 7 Hari", gb: "20GB", hari: "7 Hari", harga: 33000, label: "Rp33.000", tag: "Diskon" },
+      { name: "Flex Mini 22GB 7 Hari", gb: "22GB", hari: "7 Hari", harga: 33000, label: "Rp33.000", tag: "Diskon" },
       { name: "Flex Mini 15GB 14 Hari", gb: "15GB", hari: "14 Hari", harga: 40000, label: "Rp40.000" },
       { name: "Flex Mini 40GB 7 Hari", gb: "40GB", hari: "7 Hari", harga: 42000, label: "Rp42.000", tag: "Super hemat" },
-      { name: "Flex Mini 27GB 14 Hari", gb: "27GB", hari: "14 Hari", harga: 50000, label: "Rp50.000", tag: "Terlaris" }
+      { name: "Flex Mini 28GB 14 Hari", gb: "28GB", hari: "14 Hari", harga: 50000, label: "Rp50.000", tag: "Terlaris" }
     ],
     bulanan: [
       { name: "XL Data Flex S (5GB - 8GB) + All 5 Menit 28 Hari", gb: "7Gb+Wa", hari: "28 hari", harga: 35000, label: "35.000", tag: "Terhemat"},
@@ -169,20 +163,21 @@ var PRODUCTS = {
   indosat: {
     pulsa: genPulsa(),
     harian: [
-      { name: "Freedom Mini 7GB 1 Hari", gb: "7GB", hari: "1 Hari", harga: 10000, label: "Rp10.000", tag: "Paling Laris" },
-      { name: "Freedom Mini 9GB 2 Hari", gb: "5GB", hari: "2 Hari", harga: 14000, label: "Rp14.000" },
-      { name: "Freedom Mini 4GB 3 Hari", gb: "4GB", hari: "3 Hari", harga: 15000, label: "Rp15.000" },
-      { name: "Freedom Mini 4GB 5 Hari", gb: "4GB", hari: "5 Hari", harga: 16000, label: "Rp17.000" },
-      { name: "Freedom Mini 6GB 5 Hari", gb: "6GB", hari: "5 Hari", harga: 18000, label: "Rp18.000", tag: "Paling laris" },
-      { name: "Freedom Mini 8GB 5 Hari", gb: "8GB", hari: "5 Hari", harga: 20000, label: "Rp20.000", tag: "Paling laris" },
+      { name: "Freedom Mini 10GB 1 Hari", gb: "10GB", hari: "1 Hari", harga: 10000, label: "Rp10.000", tag: "Paling Laris" },
+      { name: "Freedom Mini 5GB 2 Hari", gb: "5GB", hari: "2 Hari", harga: 14000, label: "Rp14.000" },
+      { name: "Freedom Mini 6GB 3 Hari", gb: "6GB", hari: "3 Hari", harga: 15000, label: "Rp15.000" },
+      { name: "Freedom Mini 4GB 5 Hari", gb: "4GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
+      { name: "Freedom Mini 5GB 5 Hari", gb: "5GB", hari: "5 Hari", harga: 18000, label: "Rp18.000", tag: "Paling laris" },
+      { name: "Freedom Mini 7GB 5 Hari", gb: "7GB", hari: "5 Hari", harga: 20000, label: "Rp20.000", tag: "Paling laris" },
       { name: "Freedom Mini 10GB 5 Hari", gb: "10GB", hari: "5 Hari", harga: 23000, label: "Rp23.000", tag: "Paling laris" },
-      { name: "Freedom Mini 13GB 7 Hari", gb: "13GB", hari: "7 Hari", harga: 25000, label: "Rp25.000", tag: "Murah Meriah" },
-      { name: "Freedom Mini 8GB 14 Hari", gb: "8GB", hari: "14 Hari", harga: 30000, label: "Rp30.000" },
+      { name: "Freedom Mini 14GB 7 Hari", gb: "14GB", hari: "7 Hari", harga: 26000, label: "Rp26.000", tag: "Murah Meriah" },
+      { name: "Freedom Mini 9GB 14 Hari", gb: "9GB", hari: "14 Hari", harga: 30000, label: "Rp30.000" },
       { name: "Freedom Mini 22GB 7 Hari", gb: "22GB", hari: "7 Hari", harga: 33000, label: "Rp33.000", tag: "Super hemat" },
       { name: "Freedom Mini 23GB 7 Hari", gb: "23GB", hari: "7 Hari", harga: 35000, label: "Rp35.000", tag: "Super hemat" },
       { name: "Freedom Mini 30GB 5 Hari", gb: "30GB", hari: "5 Hari", harga: 36000, label: "Rp36.000", tag: "Super hemat" },
       { name: "Freedom Mini 12GB 14 Hari", gb: "12GB", hari: "14 Hari", harga: 37000, label: "Rp37.000" },
-      { name: "Freedom Mini 35GB 14 Hari", gb: "35GB", hari: "7 Hari", harga: 50000, label: "Rp50.000", tag: "Hemat" }
+      { name: "Freedom Mini 100GB 14 Hari", gb: "100GB", hari: "7 Hari", harga: 50000, label: "Rp50.000", tag: "Hemat" },
+      { name: "Freedom Mini 30GB 14 Hari", gb: "30GB", hari: "7 Hari", harga: 50000, label: "Rp50.000", tag: "Hemat" }
     ],
     bulanan: [
       { name: "Freedom Internet 7GB 28 Hari", gb: "7GB", hari: "28 Hari", harga: 35000, label: "Rp35.000" },
@@ -194,7 +189,8 @@ var PRODUCTS = {
       { name: "Freedom Internet 37GB 28 Hari", gb: "37GB", hari: "28 Hari", harga: 80000, label: "Rp80.000" },
       { name: "Freedom Internet Sensasi 50GB 28 Hari", gb: "50GB", hari: "28 Hari", harga: 95000, label: "Rp95.000" },
 
-      { name: "Freedom Internet 70/66GB 28 Hari", gb: "66GB", hari: "28 Hari", harga: 100000, label: "Rp100.000" },
+      { name: "Freedom Internet 66GB 28 Hari", gb: "66GB", hari: "28 Hari", harga: 100000, label: "Rp100.000" },
+      { name: "Freedom Internet 70GB 28 Hari", gb: "70GB", hari: "28 Hari", harga: 102000, label: "Rp102.000" },
       { name: "Freedom Internet Sensasi 100GB 28 Hari", gb: "100GB", hari: "28hari", harga: 127000, label: "Rp127.000"},
       { name: "Freedom Internet Sensasi 150GB 28 Hari", gb: "150GB", hari: "28 Hari", harga: 155000, label: "Rp155.000", tag: "Super hemat Nonstop" }
     ]
@@ -202,20 +198,21 @@ var PRODUCTS = {
   three: {
     pulsa: genPulsa(),
     harian_1_3: [
-      { name: "1GB All + 0,5GB Bonus 3 Hari", gb: "1GB", hari: "3 Hari", harga: 8000, label: "Rp8.000" },
-      { name: "Happy 5GB 1 Hari", gb: "5GB", hari: "1 Hari", harga: 9000, label: "Rp9.000" },
+      { name: "1GB All + 0,5GB Bonus 3 Hari", gb: "1GB", hari: "3 Hari", harga: 10000, label: "Rp10.000" },
+      { name: "Happy 10GB 1 Hari", gb: "10GB", hari: "1 Hari", harga: 10000, label: "Rp10.000" },
       { name: "Happy 6GB 2 Hari", gb: "6GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
-      { name: "Happy 6GB 3 Hari", gb: "6GB", hari: "3 Hari", harga: 15000, label: "Rp15.000", tag: "Paling Laris" }
+      { name: "Happy 8GB 3 Hari", gb: "8GB", hari: "3 Hari", harga: 16000, label: "Rp16.000", tag: "Paling Laris" }
     ],
     harian_5: [
-      { name: "Happy 7GB 5 Hari", gb: "7GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
-      { name: "Happy 10GB 5 Hari", gb: "10GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
-      { name: "Happy 30GB 5 Hari", gb: "30GB", hari: "5 Hari", harga: 32000, label: "Rp32.000" }
+      
+      { name: "Happy 8GB 5 Hari", gb: "8GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
+      { name: "Happy 30GB 5 Hari", gb: "30GB", hari: "5 Hari", harga: 33000, label: "Rp33.000" }
     ],
     harian_7: [
       { name: "Happy 6GB 7 Hari", gb: "6GB", hari: "7 Hari", harga: 23000, label: "Rp23.000" },
+      { name: "Happy 10GB 7 Hari", gb: "10GB", hari: "7 Hari", harga: 25000, label: "Rp25.000" },
       { name: "Happy 15GB 7 Hari", gb: "15GB", hari: "7 Hari", harga: 27000, label: "Rp27.000" },
-      { name: "Happy 17GB 7 Hari", gb: "17GB", hari: "7 Hari", harga: 32000, label: "Rp32.000" }
+      { name: "Happy 16GB 7 Hari", gb: "16GB", hari: "7 Hari", harga: 32000, label: "Rp32.000" }
     ],
     harian_14: [{ name: "Happy 8GB 14 Hari", gb: "8GB", hari: "14 Hari", harga: 27000, label: "Rp27.000" }],
     aon: [
@@ -237,11 +234,11 @@ var PRODUCTS = {
       { name: "5GB 7 Hari", gb: "5GB", hari: "7 Hari", harga: 17000, label: "Rp17.000" },
 
       { name: "10GB 5 Hari (list promo)", gb: "10GB", hari: "5 Hari", harga: 17000, label: "Rp17.000" },
-      { name: "13GB 5 Hari (list promo)", gb: "13GB", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
+      { name: "11GB 5 Hari (list promo)", gb: "11GB Unli", hari: "5 Hari", harga: 20000, label: "Rp20.000" },
       { name: "10GB 7 Hari", gb: "10GB", hari: "7 Hari", harga: 25000, label: "Rp25.000" },
       { name: "14GB 7 Hari", gb: "14GB", hari: "7 Hari", harga: 27000, label: "Rp27.000" },
       { name: "12GB 14 Hari", gb: "12GB", hari: "14 Hari", harga: 30000, label: "Rp30.000" },
-      { name: "10GB 10 Hari", gb: "10GB", hari: "10 Hari", harga: 35000, label: "Rp35.000" },
+      { name: "10GB 10 Hari", gb: "10GB", hari: "10 Hari", harga: 30000, label: "Rp30.000" },
       { name: "9GB 14 Hari (list promo)", gb: "9GB", hari: "14 Hari", harga: 27000, label: "Rp27.000" }
     ],
     bulanan: [
