@@ -74,7 +74,7 @@ var PRODUCTS = {
   axis: {
     pulsa: genPulsa(),
     harian_3: [
-      { name: "10GB 1 Hari", gb: "8GB", hari: "1 Hari", harga: 10000, label: "Rp10.000", tag: "Terjangkau" },
+      { name: "10GB 1 Hari", gb: "10GB", hari: "1 Hari", harga: 10000, label: "Rp10.000", tag: "Terjangkau" },
       { name: "Aigo Mini 7 GB 2 Hari", gb: "7GB", hari: "2 Hari", harga: 12000, label: "Rp12.000" },
       { name: "Mini Axis 10gb 2 Hari", gb: "10GB", hari: "2 Hari", harga: 13000, label: "Rp13.000" },
 
