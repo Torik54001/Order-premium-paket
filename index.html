@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="HandheldFriendly" content="true">
   <meta name="theme-color" content="#00c853">
-  <title>Order Paket Premium - Agen Suatu | v15.5.8 EdgeOne Sync & Customer Access Gate</title>
+  <title>Order Paket Premium - Agen Suatu | v15.5.9 EdgeOne Name-First Access Gate</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
@@ -2585,7 +2585,7 @@
         <h2>Versi aplikasi</h2>
         <p>Cyberpunk UI • Native Chrome Push</p>
       </div>
-      <span class="cyber-pill">V15.5.8</span>
+      <span class="cyber-pill">V15.5.9</span>
     </div>
     <p class="cyber-footnote">Pengaturan visual hanya mengubah tampilan aplikasi.</p>
   </section>
@@ -2924,7 +2924,7 @@
         if (!config?.ok || !config?.publicKey) {
           throw new Error(config?.error || 'Layanan notifikasi belum siap. Silakan coba lagi.');
         }
-        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.8-customer-access-gate', { updateViaCache: 'none' });
+        const registration = await orderQueueRegisterWorker() || await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.9-name-first-access-gate', { updateViaCache: 'none' });
         await navigator.serviceWorker.ready;
         return { config, registration };
       })().catch(error => {
@@ -5302,7 +5302,7 @@
     if (!('serviceWorker' in navigator) || !window.isSecureContext) return null;
     if (!orderQueueWorkerPromise) {
       orderQueueWorkerPromise = (async () => {
-        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.8-customer-access-gate', { updateViaCache: 'none' });
+        const registration = await navigator.serviceWorker.register('./agen-suatu-sw.js?v=15.5.9-name-first-access-gate', { updateViaCache: 'none' });
         orderQueueWorkerRegistration = registration;
         if (!agenSwControllerChangeHandlerInstalled && navigator.serviceWorker) {
           agenSwControllerChangeHandlerInstalled = true;
