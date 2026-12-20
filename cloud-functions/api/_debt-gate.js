@@ -54,10 +54,16 @@ function parseIdentifiers(value, target) {
 
 function getBlocklist(env = {}) {
   const entries = { phones: new Set(), names: new Set() };
-  // Blokir_Pelanggan menerima nomor. Untuk kompatibilitas, nilai berbentuk nama
-  // juga dikenali sebagai nama tepat; nama dapat pula ditaruh di nama_blokir.
-  parseIdentifiers(env?.Blokir_Pelanggan ?? env?.BLOCKIR_PELANGGAN, entries);
-  parseIdentifiers(env?.nama_blokir ?? env?.NAMA_BLOKIR, entries);
+  // Pisahkan fungsi variabel agar nama_blokir selalu berarti nama pelanggan,
+  // sedangkan Blokir_Pelanggan hanya berarti nomor telepon yang diblokir manual.
+  parseIdentifiers(env?.Blokir_Pelanggan ?? env?.BLOCKIR_PELANGGAN, {
+    phones: entries.phones,
+    names: new Set()
+  });
+  for (const entry of splitEntries(env?.nama_blokir ?? env?.NAMA_BLOKIR)) {
+    const name = normalizeName(entry);
+    if (name) entries.names.add(name);
+  }
   return entries;
 }
 
@@ -262,29 +268,24 @@ export async function checkCustomerAccess({ env = {}, name = '', phone = '' } = 
       throw new Error(`Catatan akun mencapai ${MAX_DEBT_ROWS} baris atau lebih. Pemeriksaan otomatis dihentikan untuk mencegah hasil yang tidak lengkap.`);
     }
 
-    const phoneRows = normalizedPhone
-      ? records.filter(row => recordPhone(row) === normalizedPhone)
-      : [];
-    const nameRows = normalizedName
+    // Nama adalah identitas utama: semua catatan dengan nama lengkap yang sama
+    // dijumlahkan, tanpa memperhatikan nomor telepon yang tercatat di tiap baris.
+    // Nomor hanya menjadi fallback apabila formulir tidak mengirim nama sama sekali.
+    const matchedRows = normalizedName
       ? records.filter(row => recordName(row) === normalizedName)
-      : [];
-
-    // Hitung per identitas secara terpisah supaya satu record yang cocok dengan
-    // nama dan nomor tidak dihitung dua kali. Salah satu identitas dapat memblokir.
-    const phoneRemaining = phoneRows.length ? sumRemaining(phoneRows) : 0;
-    const nameRemaining = nameRows.length ? sumRemaining(nameRows) : 0;
-    const blockedByPhone = phoneRows.length > 0 && phoneRemaining > config.threshold;
-    const blockedByName = nameRows.length > 0 && nameRemaining > config.threshold;
-    const matched = phoneRows.length > 0 || nameRows.length > 0;
+      : (normalizedPhone ? records.filter(row => recordPhone(row) === normalizedPhone) : []);
+    const remaining = matchedRows.length ? sumRemaining(matchedRows) : 0;
+    const blocked = matchedRows.length > 0 && remaining > config.threshold;
+    const matchType = normalizedName ? 'name' : (normalizedPhone ? 'phone-fallback' : '');
 
     return {
-      blocked: blockedByPhone || blockedByName,
-      matched,
+      blocked,
+      matched: matchedRows.length > 0,
       checked: true,
       configured: true,
       blocklistChecked: true,
-      blockReason: (blockedByPhone || blockedByName) ? 'debt-threshold' : '',
-      matchType: blockedByPhone && blockedByName ? 'phone-and-name' : (blockedByPhone ? 'phone' : (blockedByName ? 'name' : '')),
+      blockReason: blocked ? 'debt-threshold' : '',
+      matchType,
       checkedAt: new Date().toISOString()
     };
   } finally {
