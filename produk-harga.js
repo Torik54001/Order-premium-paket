@@ -142,7 +142,7 @@ var PRODUCTS = {
       { name: "Flex Mini 11GB 10 Hari", gb: "11GB", hari: "10 Hari", harga: 30000, label: "Rp30.000" },
       { name: "Flex Mini 22GB 7 Hari", gb: "22GB", hari: "7 Hari", harga: 33000, label: "Rp33.000", tag: "Diskon" },
       { name: "Flex Mini 15GB 14 Hari", gb: "15GB", hari: "14 Hari", harga: 40000, label: "Rp40.000" },
-      { name: "Flex Mini 40GB 7 Hari", gb: "40GB", hari: "7 Hari", harga: 42000, label: "Rp42.000", tag: "Super hemat" },
+      { name: "Flex Mini 33GB 7 Hari", gb: "40GB", hari: "7 Hari", harga: 42000, label: "Rp42.000", tag: "Super hemat" },
       { name: "Flex Mini 28GB 14 Hari", gb: "28GB", hari: "14 Hari", harga: 50000, label: "Rp50.000", tag: "Terlaris" }
     ],
     bulanan: [
